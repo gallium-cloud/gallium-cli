@@ -1,7 +1,5 @@
 use crate::api::errors::ApiClientError;
-use crate::args::GlobalArguments;
-use crate::helpers::dotfile::read_dotfile;
-use crate::task_common::error::TaskError;
+use bon::Builder;
 use chrono::{DateTime, Duration, Utc};
 use gallium_api_client::apis::configuration::Configuration;
 use gallium_api_client::apis::user_api;
@@ -11,28 +9,16 @@ use jwt_compact::{Claims, UntrustedToken};
 use reqwest::StatusCode;
 use tokio::sync::Mutex;
 
+#[derive(Builder)]
 pub struct AuthSession {
     refresh_token: String,
     org_slug: Option<String>,
-    access_token: Mutex<Option<String>>,
     token_expiry_margin: Duration,
+    #[builder(skip)]
+    access_token: Mutex<Option<String>>,
 }
 
 impl AuthSession {
-    pub async fn load(global_args: &GlobalArguments) -> Result<Self, TaskError> {
-        let refresh_token = read_dotfile()
-            .await?
-            .refresh_tokens
-            .remove(global_args.get_api_url())
-            .ok_or(TaskError::NotLoggedIn)?;
-        Ok(Self {
-            refresh_token,
-            org_slug: global_args.gallium_org.clone(),
-            access_token: Mutex::new(None),
-            token_expiry_margin: Duration::seconds(global_args.token_expiry_margin_seconds),
-        })
-    }
-
     pub async fn refresh(
         &self,
         plain: &Configuration,

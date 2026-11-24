@@ -6,6 +6,15 @@ use std::path::PathBuf;
 #[derive(Debug, Snafu)]
 #[snafu(visibility(pub))]
 pub enum TaskError {
+    #[snafu(display("Configuration error: {description}"))]
+    Configuration { description: String },
+
+    #[snafu(display("I/O error working with configuration file"))]
+    ConfigIo { source: std::io::Error },
+
+    #[snafu(display("Configuration serialization/deserialization error"))]
+    ConfigSerde { source: serde_json::Error },
+
     #[snafu(display("Failed to read input for {field}"))]
     UserInputInvalid {
         field: &'static str,
