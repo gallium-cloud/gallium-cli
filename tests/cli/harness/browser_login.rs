@@ -1,4 +1,4 @@
-use crate::harness::api_mock::api_request;
+use crate::harness::api_mock::{api_request, gallium_org, login_response};
 use crate::harness::{CONSOLE_URL, CliInvocation, CliSandbox, Outcome};
 use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
@@ -24,6 +24,17 @@ impl CliSandbox {
             .expect(1)
             .mount(&self.api)
             .await;
+    }
+
+    pub async fn log_in(&self) {
+        self.mock_cli_token(
+            ResponseTemplate::new(200).set_body_json(login_response(gallium_org())),
+        )
+        .await;
+        let (mut login, _) = self.start_browser_login().await;
+        login.type_line("pasted-code").await;
+        let outcome = login.finish().await;
+        assert_eq!(outcome.code, Some(0), "{outcome:#?}");
     }
 
     pub async fn start_browser_login(&self) -> (CliInvocation, AuthorizeUrl) {
