@@ -58,7 +58,11 @@ pub enum TaskError {
     ))]
     NotLoggedIn,
 
-    #[snafu(display("No active org. Pass --org. Known orgs: {}", known_orgs.join(", ")))]
+    #[snafu(display(
+        "No active org. Run `{} org use <slug>` or pass --org. Known orgs: {}",
+        crate::helpers::cli::exe_display_name(),
+        known_orgs.join(", ")
+    ))]
     NoActiveOrg { known_orgs: Vec<String> },
 
     #[snafu(display("Unknown org {org_slug}. Known orgs: {}", known_orgs.join(", ")))]

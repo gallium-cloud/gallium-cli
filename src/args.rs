@@ -87,7 +87,22 @@ impl GlobalArguments {
     pub async fn build_authed_api_client(&self) -> Result<Arc<ApiClient>, TaskError> {
         let mut config = Config::load().await?.ok_or(TaskError::NotLoggedIn)?;
 
-        let (account, org_slug) = config.find_known_account(self.gallium_org.as_deref())?;
+        let (client, config_changed) = self
+            .build_authed_api_client_with(&mut config, self.gallium_org.as_deref())
+            .await?;
+        if config_changed {
+            config.save().await?;
+        }
+
+        Ok(client)
+    }
+
+    pub async fn build_authed_api_client_with(
+        &self,
+        config: &mut Config,
+        requested_org: Option<&str>,
+    ) -> Result<(Arc<ApiClient>, bool), TaskError> {
+        let (account, org_slug) = config.find_known_account(requested_org)?;
 
         let api_url = account.api_url();
 
@@ -107,13 +122,11 @@ impl GlobalArguments {
             ApiClient::with_session(&parse_url(api_url)?, session).map_err(initialize_error)?;
 
         let login_response = client.refresh_session().await.map_err(initialize_error)?;
-        if let Some(known_orgs) = login_response.available_org_slugs()
-            && config.update_known_orgs(&account, known_orgs)
-        {
-            config.save().await?;
-        }
+        let config_changed = login_response
+            .available_org_slugs()
+            .is_some_and(|known_orgs| config.update_known_orgs(&account, known_orgs));
 
-        Ok(client)
+        Ok((client, config_changed))
     }
 }
 
