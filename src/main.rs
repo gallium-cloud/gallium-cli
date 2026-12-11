@@ -30,9 +30,7 @@ async fn main() -> Result<(), TaskError> {
         Some(Action::Import(args)) => {
             crate::tasks::import::import_main(&invocation.global_args, args).await
         }
-        Some(Action::Login(args)) => {
-            crate::tasks::login::login(&invocation.global_args, args).await
-        }
+        Some(Action::Login(args)) => crate::tasks::login::login(args).await,
         Some(Action::Logout) => crate::tasks::logout::logout(&invocation.global_args).await,
         Some(Action::Org(command)) => {
             crate::tasks::org::org(&invocation.global_args, command).await

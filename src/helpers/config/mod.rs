@@ -5,10 +5,11 @@ use atomic_write_file::AtomicWriteFile;
 use directories::ProjectDirs;
 use serde::{Deserialize, Serialize};
 use snafu::ResultExt;
+use std::collections::BTreeSet;
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-pub use known_account::KnownAccount;
+pub use known_account::{DEFAULT_API_URL, DEFAULT_CONSOLE_URL, KnownAccount};
 
 const VERSION: u32 = 1;
 const CONFIG_FILE: &str = "config.json";
@@ -22,15 +23,18 @@ pub struct Config {
 
 impl Config {
     pub async fn load() -> Result<Option<Config>, TaskError> {
-        let config_file_path = config_dir().await?.join(CONFIG_FILE);
-        if !tokio::fs::try_exists(&config_file_path)
+        Self::load_from(&config_file_path()?).await
+    }
+
+    pub async fn load_from(config_file_path: &Path) -> Result<Option<Config>, TaskError> {
+        if !tokio::fs::try_exists(config_file_path)
             .await
             .context(ConfigIoSnafu)?
         {
             return Ok(None);
         }
 
-        let config_file_bytes = tokio::fs::read(&config_file_path)
+        let config_file_bytes = tokio::fs::read(config_file_path)
             .await
             .context(ConfigIoSnafu)?;
         let config =
@@ -61,39 +65,97 @@ impl Config {
     pub fn find_known_account(
         &self,
         requested_org: Option<&str>,
-    ) -> Option<(KnownAccount, String)> {
+    ) -> Result<(KnownAccount, String), TaskError> {
+        if self.accounts.is_empty() {
+            return Err(TaskError::NotLoggedIn);
+        }
+
         let org_slug = if let Some(requested_org) = requested_org {
             requested_org
         } else if let Some(active_org) = &self.active_org {
             active_org.as_str()
         } else {
-            return None;
+            return Err(TaskError::NoActiveOrg {
+                known_orgs: self.known_orgs(),
+            });
         };
 
         for account in &self.accounts {
             if account.known_orgs.contains(org_slug) {
-                return Some((account.clone(), org_slug.to_string()));
+                return Ok((account.clone(), org_slug.to_string()));
             }
         }
 
-        None
+        Err(TaskError::UnknownOrg {
+            org_slug: org_slug.to_string(),
+            known_orgs: self.known_orgs(),
+        })
     }
 
-    pub async fn update_known_account(&mut self, new: KnownAccount) -> Result<(), TaskError> {
-        let config_file_path = config_dir().await?.join(CONFIG_FILE);
+    fn known_orgs(&self) -> Vec<String> {
+        let known_orgs: BTreeSet<&String> = self
+            .accounts
+            .iter()
+            .flat_map(|account| &account.known_orgs)
+            .collect();
+        known_orgs.into_iter().cloned().collect()
+    }
 
-        let mut new_account_list = vec![];
-        for existing in &self.accounts {
-            if new.matches(existing) {
-                //TODO: check if known orgs match orgs from login response, and short circuit if so
-            } else {
-                new_account_list.push(existing.clone());
-            }
+    pub fn update_known_account(&mut self, new: KnownAccount) {
+        match self
+            .accounts
+            .iter_mut()
+            .find(|existing| new.matches(existing))
+        {
+            Some(existing) => *existing = new,
+            None => self.accounts.push(new),
         }
+    }
 
-        new_account_list.push(new);
+    pub fn update_known_orgs(
+        &mut self,
+        account: &KnownAccount,
+        known_orgs: BTreeSet<String>,
+    ) -> bool {
+        match self
+            .accounts
+            .iter_mut()
+            .find(|existing| account.matches(existing))
+        {
+            Some(existing) if existing.known_orgs != known_orgs => {
+                existing.known_orgs = known_orgs;
+                true
+            }
+            _ => false,
+        }
+    }
 
-        self.accounts = new_account_list;
+    pub fn remove_known_account(&mut self, account: &KnownAccount) {
+        self.accounts.retain(|existing| !account.matches(existing));
+        if let Some(active_org) = &self.active_org
+            && !self
+                .accounts
+                .iter()
+                .any(|existing| existing.known_orgs.contains(active_org))
+        {
+            self.active_org = None;
+        }
+    }
+
+    pub fn set_active_org(&mut self, org_slug: String) {
+        self.active_org = Some(org_slug);
+    }
+
+    pub async fn save(&self) -> Result<(), TaskError> {
+        self.save_to(config_file_path()?).await
+    }
+
+    pub async fn save_to(&self, config_file_path: PathBuf) -> Result<(), TaskError> {
+        if let Some(config_dir) = config_file_path.parent() {
+            tokio::fs::create_dir_all(config_dir)
+                .await
+                .whatever_context::<_, TaskError>("create config dir")?;
+        }
 
         let mut config_bytes = serde_json::to_vec_pretty(self).context(ConfigSerdeSnafu)?;
         config_bytes.push(b'\n');
@@ -104,22 +166,16 @@ impl Config {
             Ok(())
         })
         .await
-        .whatever_context::<_, TaskError>("update_known_account spawn_blocking")?
+        .whatever_context::<_, TaskError>("save config spawn_blocking")?
         .context(ConfigIoSnafu)?;
         Ok(())
     }
 }
 
-async fn config_dir() -> Result<PathBuf, TaskError> {
-    let config_dir = ProjectDirs::from("com.galliumcloud", "Gallium Cloud Inc", "gallium-cli")
-        .map(|dirs| dirs.config_dir().to_path_buf())
+fn config_file_path() -> Result<PathBuf, TaskError> {
+    ProjectDirs::from("com.galliumcloud", "Gallium Cloud Inc", "gallium-cli")
+        .map(|dirs| dirs.config_dir().join(CONFIG_FILE))
         .ok_or(TaskError::InvalidState {
             reason: "couldn't build config dir",
-        })?;
-
-    tokio::fs::create_dir_all(&config_dir)
-        .await
-        .whatever_context::<_, TaskError>("create config dir")?;
-
-    Ok(config_dir)
+        })
 }

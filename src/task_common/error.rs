@@ -58,6 +58,15 @@ pub enum TaskError {
     ))]
     NotLoggedIn,
 
+    #[snafu(display("No active org. Pass --org. Known orgs: {}", known_orgs.join(", ")))]
+    NoActiveOrg { known_orgs: Vec<String> },
+
+    #[snafu(display("Unknown org {org_slug}. Known orgs: {}", known_orgs.join(", ")))]
+    UnknownOrg {
+        org_slug: String,
+        known_orgs: Vec<String>,
+    },
+
     #[snafu(display("API Response missing expected field: {field}"))]
     ApiResponseMissingField { field: &'static str },
 
