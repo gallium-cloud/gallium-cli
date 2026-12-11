@@ -30,7 +30,9 @@ async fn subsequent_command_reuses_refresh_token() {
         .mock_cli_token(ResponseTemplate::new(200).set_body_json(login_response(gallium_org())))
         .await;
     api_request("POST", "/api/token")
-        .and(body_json(json!({"refreshToken": "refresh-1"})))
+        .and(body_json(
+            json!({"refreshToken": "refresh-1", "orgSlug": "gallium"}),
+        ))
         .respond_with(ResponseTemplate::new(200).set_body_json(login_response(gallium_org())))
         .expect(1)
         .mount(&sandbox.api)
@@ -41,7 +43,7 @@ async fn subsequent_command_reuses_refresh_token() {
     login.finish().await;
 
     assert_eq!(
-        sandbox.run(&[]).await,
+        sandbox.run(&["status"]).await,
         Outcome {
             code: Some(0),
             stdout: "Logged in to Gallium org: Gallium Cloud Inc\n2 orgs available.\n".to_string(),

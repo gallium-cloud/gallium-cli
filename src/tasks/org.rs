@@ -62,7 +62,7 @@ pub(crate) async fn org(
 
 async fn list(global_args: &GlobalArguments, args: &ListArguments) -> Result<(), TaskError> {
     let api_client = global_args.build_authed_api_client().await?;
-    let response = api_client.refresh_session().await?;
+    let response = api_client.token_response().await?;
     render_list(&org_list(&response), "/orgs", COLUMNS, &args.output)
 }
 

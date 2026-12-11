@@ -64,6 +64,9 @@ pub enum Action {
     /// SSH to an instance on a Gallium server
     Ssh(crate::tasks::ssh::SshArguments),
 
+    /// Print current user/org status
+    Status,
+
     /// Print version information
     Version,
 }

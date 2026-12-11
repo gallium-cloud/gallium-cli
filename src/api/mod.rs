@@ -63,6 +63,13 @@ impl ApiClient {
         })?;
         session.refresh(&self.unauthed_config).await
     }
+
+    pub async fn token_response(&self) -> Result<GalliumLoginResponse, ApiClientError> {
+        let session = self.session.as_ref().ok_or(ApiClientError::InternalError {
+            reason: "session missing",
+        })?;
+        session.token_response(&self.unauthed_config).await
+    }
 }
 
 fn base_client() -> Result<reqwest::Client, ApiClientError> {

@@ -1,4 +1,4 @@
-use crate::harness::{CONSOLE_URL, CliInvocation, Outcome};
+use crate::harness::{CliInvocation, Outcome};
 use std::process::Stdio;
 use tempfile::TempDir;
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
@@ -39,7 +39,6 @@ impl CliSandbox {
             .env_clear()
             .env("HOME", self.home.path())
             .env("USERPROFILE", self.home.path())
-            .args(["--api-url", &self.api.uri(), "--console-url", CONSOLE_URL])
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
