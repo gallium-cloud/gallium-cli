@@ -1,7 +1,7 @@
 use crate::api::ApiClient;
 use crate::api::auth_session::AuthSession;
 use crate::helpers::config::{Config, DEFAULT_API_URL, KnownAccount};
-use crate::helpers::dotfile::read_dotfile;
+use crate::helpers::credentials;
 use crate::task_common::error::TaskError;
 use chrono::Duration;
 use std::sync::Arc;
@@ -106,10 +106,8 @@ impl GlobalArguments {
 
         let api_url = account.api_url();
 
-        let refresh_token = read_dotfile()
+        let refresh_token = credentials::get_refresh_token(&account)
             .await?
-            .refresh_tokens
-            .remove(api_url)
             .ok_or(TaskError::NotLoggedIn)?;
 
         let session = AuthSession::builder()

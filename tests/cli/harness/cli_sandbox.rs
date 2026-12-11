@@ -39,6 +39,7 @@ impl CliSandbox {
             .env_clear()
             .env("HOME", self.home.path())
             .env("USERPROFILE", self.home.path())
+            .env("GALLIUM_CLI_CREDENTIAL_STORE", "file")
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
