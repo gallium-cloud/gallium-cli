@@ -1,7 +1,5 @@
 use crate::api::errors::ApiClientError;
-use crate::args::GlobalArguments;
-use crate::helpers::dotfile::read_dotfile;
-use crate::task_common::error::TaskError;
+use bon::Builder;
 use chrono::{DateTime, Duration, Utc};
 use gallium_api_client::apis::configuration::Configuration;
 use gallium_api_client::apis::user_api;
@@ -11,55 +9,59 @@ use jwt_compact::{Claims, UntrustedToken};
 use reqwest::StatusCode;
 use tokio::sync::Mutex;
 
+#[derive(Builder)]
 pub struct AuthSession {
     refresh_token: String,
     org_slug: Option<String>,
-    access_token: Mutex<Option<String>>,
     token_expiry_margin: Duration,
+    #[builder(skip)]
+    cached: Mutex<Option<CachedToken>>,
+}
+
+struct CachedToken {
+    access_token: String,
+    response: GalliumLoginResponse,
 }
 
 impl AuthSession {
-    pub async fn load(global_args: &GlobalArguments) -> Result<Self, TaskError> {
-        let refresh_token = read_dotfile()
-            .await?
-            .refresh_tokens
-            .remove(global_args.get_api_url())
-            .ok_or(TaskError::NotLoggedIn)?;
-        Ok(Self {
-            refresh_token,
-            org_slug: global_args.gallium_org.clone(),
-            access_token: Mutex::new(None),
-            token_expiry_margin: Duration::seconds(global_args.token_expiry_margin_seconds),
-        })
-    }
-
     pub async fn refresh(
         &self,
         plain: &Configuration,
     ) -> Result<GalliumLoginResponse, ApiClientError> {
-        let mut cached = self.access_token.lock().await;
-        let (response, token) = self.fetch_access_token(plain).await?;
-        *cached = Some(token);
-        Ok(response)
+        let mut cached = self.cached.lock().await;
+        let fetched = cached.insert(self.fetch_access_token(plain).await?);
+        Ok(fetched.response.clone())
+    }
+
+    pub async fn token_response(
+        &self,
+        plain: &Configuration,
+    ) -> Result<GalliumLoginResponse, ApiClientError> {
+        let mut cached = self.cached.lock().await;
+        if let Some(cached) = cached.as_ref() {
+            return Ok(cached.response.clone());
+        }
+        let fetched = cached.insert(self.fetch_access_token(plain).await?);
+        Ok(fetched.response.clone())
     }
 
     /// Read the session's access token, fetching one if not present or if the cached token is due for renewal
     pub async fn access_token(&self, plain: &Configuration) -> Result<String, ApiClientError> {
-        let mut cached = self.access_token.lock().await;
-        if let Some(token) = cached.as_ref()
-            && token_renewal_due(token, Utc::now(), self.token_expiry_margin) == Some(false)
+        let mut cached = self.cached.lock().await;
+        if let Some(cached) = cached.as_ref()
+            && token_renewal_due(&cached.access_token, Utc::now(), self.token_expiry_margin)
+                == Some(false)
         {
-            return Ok(token.clone());
+            return Ok(cached.access_token.clone());
         }
-        let (_, token) = self.fetch_access_token(plain).await?;
-        *cached = Some(token.clone());
-        Ok(token)
+        let fetched = cached.insert(self.fetch_access_token(plain).await?);
+        Ok(fetched.access_token.clone())
     }
 
     async fn fetch_access_token(
         &self,
         plain: &Configuration,
-    ) -> Result<(GalliumLoginResponse, String), ApiClientError> {
+    ) -> Result<CachedToken, ApiClientError> {
         let response = user_api::refresh_access_token(
             plain,
             GalliumTokenRequest {
@@ -76,13 +78,17 @@ impl AuthSession {
             }
             other => other.into(),
         })?;
-        let token = response
-            .access_token
-            .clone()
-            .ok_or(ApiClientError::ResponseMissingField {
-                field: "accessToken",
-            })?;
-        Ok((response, token))
+        let access_token =
+            response
+                .access_token
+                .clone()
+                .ok_or(ApiClientError::ResponseMissingField {
+                    field: "accessToken",
+                })?;
+        Ok(CachedToken {
+            access_token,
+            response,
+        })
     }
 }
 

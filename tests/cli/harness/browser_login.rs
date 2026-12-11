@@ -27,7 +27,14 @@ impl CliSandbox {
     }
 
     pub async fn start_browser_login(&self) -> (CliInvocation, AuthorizeUrl) {
-        let mut login = self.spawn(&["login", "--no-auto-open"]);
+        let mut login = self.spawn(&[
+            "login",
+            "--no-auto-open",
+            "--api-url",
+            &self.api.uri(),
+            "--console-url",
+            CONSOLE_URL,
+        ]);
         let line = login.stdout_line().await;
         let text = line
             .strip_prefix("URL: ")

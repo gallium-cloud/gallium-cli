@@ -5,4 +5,5 @@ pub mod login;
 pub mod logout;
 pub mod org;
 pub mod ssh;
+pub mod status;
 pub mod version;

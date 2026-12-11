@@ -1,10 +1,13 @@
 use crate::api::ApiClient;
 use crate::api::auth_session::AuthSession;
+use crate::helpers::config::{Config, DEFAULT_API_URL, KnownAccount};
+use crate::helpers::dotfile::read_dotfile;
 use crate::task_common::error::TaskError;
+use chrono::Duration;
 use std::sync::Arc;
 
 #[derive(clap::Parser)]
-#[command(version, arg_required_else_help = true)]
+#[command(name = env!("CARGO_BIN_NAME"), version, arg_required_else_help = true)]
 pub struct Invocation {
     #[command(flatten)]
     pub global_args: GlobalArguments,
@@ -15,12 +18,6 @@ pub struct Invocation {
 
 #[derive(clap::Args)]
 pub struct GlobalArguments {
-    #[arg(long, default_value = "https://api.gallium.cloud/", hide = true)]
-    api_url: String,
-
-    #[arg(long, default_value = "https://console.gallium.cloud/", hide = true)]
-    console_url: String,
-
     /// Specify the org slug of the organisation to work with
     #[arg(
         long = "org",
@@ -67,38 +64,69 @@ pub enum Action {
     /// SSH to an instance on a Gallium server
     Ssh(crate::tasks::ssh::SshArguments),
 
+    /// Print current user/org status
+    Status,
+
     /// Print version information
     Version,
 }
 
 impl GlobalArguments {
-    pub fn get_api_url(&self) -> &str {
-        self.api_url.strip_suffix("/").unwrap_or(&self.api_url)
-    }
+    pub async fn build_unauthed_api_client(&self) -> Result<Arc<ApiClient>, TaskError> {
+        let account = Config::load()
+            .await?
+            .and_then(|config| config.find_known_account(self.gallium_org.as_deref()).ok())
+            .map(|(account, _)| account);
+        let api_url = account
+            .as_ref()
+            .map_or(DEFAULT_API_URL, KnownAccount::api_url);
 
-    /// The web console that approves browser logins.
-    pub fn get_console_url(&self) -> &str {
-        self.console_url
-            .strip_suffix("/")
-            .unwrap_or(&self.console_url)
-    }
-
-    fn parse_api_url(&self) -> Result<url::Url, TaskError> {
-        self.get_api_url()
-            .parse()
-            .map_err(|e: url::ParseError| TaskError::Initialize {
-                name: "api client",
-                source: Box::new(e),
-            })
-    }
-
-    pub fn build_unauthed_api_client(&self) -> Result<Arc<ApiClient>, TaskError> {
-        ApiClient::new(&self.parse_api_url()?).map_err(initialize_error)
+        ApiClient::new(&parse_url(api_url)?).map_err(initialize_error)
     }
 
     pub async fn build_authed_api_client(&self) -> Result<Arc<ApiClient>, TaskError> {
-        let session = AuthSession::load(self).await?;
-        ApiClient::with_session(&self.parse_api_url()?, session).map_err(initialize_error)
+        let mut config = Config::load().await?.ok_or(TaskError::NotLoggedIn)?;
+
+        let (client, config_changed) = self
+            .build_authed_api_client_with(&mut config, self.gallium_org.as_deref())
+            .await?;
+        if config_changed {
+            config.save().await?;
+        }
+
+        Ok(client)
+    }
+
+    pub async fn build_authed_api_client_with(
+        &self,
+        config: &mut Config,
+        requested_org: Option<&str>,
+    ) -> Result<(Arc<ApiClient>, bool), TaskError> {
+        let (account, org_slug) = config.find_known_account(requested_org)?;
+
+        let api_url = account.api_url();
+
+        let refresh_token = read_dotfile()
+            .await?
+            .refresh_tokens
+            .remove(api_url)
+            .ok_or(TaskError::NotLoggedIn)?;
+
+        let session = AuthSession::builder()
+            .refresh_token(refresh_token)
+            .org_slug(org_slug)
+            .token_expiry_margin(Duration::seconds(self.token_expiry_margin_seconds))
+            .build();
+
+        let client =
+            ApiClient::with_session(&parse_url(api_url)?, session).map_err(initialize_error)?;
+
+        let login_response = client.refresh_session().await.map_err(initialize_error)?;
+        let config_changed = login_response
+            .available_org_slugs()
+            .is_some_and(|known_orgs| config.update_known_orgs(&account, known_orgs));
+
+        Ok((client, config_changed))
     }
 }
 
@@ -107,4 +135,12 @@ fn initialize_error(e: crate::api::errors::ApiClientError) -> TaskError {
         name: "api client",
         source: Box::new(e),
     }
+}
+
+pub fn parse_url(url: &str) -> Result<url::Url, TaskError> {
+    url.parse()
+        .map_err(|e: url::ParseError| TaskError::Initialize {
+            name: "api client",
+            source: Box::new(e),
+        })
 }

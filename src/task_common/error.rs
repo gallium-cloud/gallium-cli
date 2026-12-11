@@ -6,6 +6,15 @@ use std::path::PathBuf;
 #[derive(Debug, Snafu)]
 #[snafu(visibility(pub))]
 pub enum TaskError {
+    #[snafu(display("Configuration error: {description}"))]
+    Configuration { description: String },
+
+    #[snafu(display("I/O error working with configuration file"))]
+    ConfigIo { source: std::io::Error },
+
+    #[snafu(display("Configuration serialization/deserialization error"))]
+    ConfigSerde { source: serde_json::Error },
+
     #[snafu(display("Failed to read input for {field}"))]
     UserInputInvalid {
         field: &'static str,
@@ -48,6 +57,19 @@ pub enum TaskError {
         crate::helpers::cli::exe_display_name()
     ))]
     NotLoggedIn,
+
+    #[snafu(display(
+        "No active org. Run `{} org use <slug>` or pass --org. Known orgs: {}",
+        crate::helpers::cli::exe_display_name(),
+        known_orgs.join(", ")
+    ))]
+    NoActiveOrg { known_orgs: Vec<String> },
+
+    #[snafu(display("Unknown org {org_slug}. Known orgs: {}", known_orgs.join(", ")))]
+    UnknownOrg {
+        org_slug: String,
+        known_orgs: Vec<String>,
+    },
 
     #[snafu(display("API Response missing expected field: {field}"))]
     ApiResponseMissingField { field: &'static str },

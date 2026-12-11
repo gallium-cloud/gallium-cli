@@ -72,6 +72,8 @@ which = "8"
 x509-parser = "0.18.1"
 yaml-rust2 = { version = "0.13", default-features = false }
 annotate-snippets = "0.12"
+bon = "3.10.3"
+atomic-write-file = "0.3.1"
 
 
 [dev-dependencies]

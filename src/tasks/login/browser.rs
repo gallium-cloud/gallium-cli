@@ -1,4 +1,5 @@
-use crate::args::GlobalArguments;
+use crate::api::ApiClient;
+use crate::args::parse_url;
 use crate::helpers::loopback::LoopbackListener;
 use crate::task_common::error::TaskError;
 use crate::tasks::login::LoginArguments;
@@ -12,22 +13,19 @@ use url::Url;
 
 const CODE_TIMEOUT: Duration = Duration::from_secs(5 * 60);
 
-pub async fn browser_login(
-    global_args: &GlobalArguments,
-    login_args: &LoginArguments,
-) -> Result<GalliumLoginResponse, TaskError> {
+pub async fn browser_login(login_args: &LoginArguments) -> Result<GalliumLoginResponse, TaskError> {
     let (challenge, verifier) = PkceCodeChallenge::new_random_sha256();
     let state = CsrfToken::new_random();
     let listener = LoopbackListener::bind().await?;
     let hostname = gethostname::gethostname().to_string_lossy().into_owned();
     let authorize_url = build_authorize_url(
-        global_args.get_console_url(),
+        login_args.console_url(),
         challenge.as_str(),
         &listener.redirect_uri(),
         state.secret(),
         &hostname,
     )?;
-    let done_url = format!("{}/cli/done", global_args.get_console_url());
+    let done_url = format!("{}/cli/done", login_args.console_url());
 
     if !login_args.no_auto_open {
         if open::that_detached(authorize_url.as_str()).is_ok() {
@@ -51,7 +49,7 @@ pub async fn browser_login(
     };
 
     Ok(user_api::cli_token(
-        global_args.build_unauthed_api_client()?.config(),
+        ApiClient::new(&parse_url(login_args.api_url())?)?.config(),
         CliTokenRequest {
             code,
             code_verifier: verifier.into_secret(),
