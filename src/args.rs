@@ -7,7 +7,7 @@ use chrono::Duration;
 use std::sync::Arc;
 
 #[derive(clap::Parser)]
-#[command(version, arg_required_else_help = true)]
+#[command(name = env!("CARGO_BIN_NAME"), version, arg_required_else_help = true)]
 pub struct Invocation {
     #[command(flatten)]
     pub global_args: GlobalArguments,
