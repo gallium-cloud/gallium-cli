@@ -1,4 +1,5 @@
 use crate::harness::{CliInvocation, Outcome};
+use std::path::Path;
 use std::process::Stdio;
 use tempfile::TempDir;
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
@@ -34,11 +35,15 @@ impl CliSandbox {
         }
     }
 
+    pub fn home(&self) -> &Path {
+        self.home.path()
+    }
+
     pub fn spawn(&self, args: &[&str]) -> CliInvocation {
         let mut child = Command::new(env!("CARGO_BIN_EXE_ga"))
             .env_clear()
-            .env("HOME", self.home.path())
-            .env("USERPROFILE", self.home.path())
+            .env("HOME", self.home())
+            .env("USERPROFILE", self.home())
             .env("GALLIUM_CLI_CREDENTIAL_STORE", "file")
             .args(args)
             .stdin(Stdio::piped())
