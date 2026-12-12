@@ -65,7 +65,7 @@ tempfile = "3"
 time = "0.3"
 tokio = { version = "1", features = ["rt", "macros", "io-std", "io-util", "fs", "sync", "net", "time"] }
 tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots", "stream", "connect"], default-features = false }
-unicode-ellipsis = "0.6"
+unicode-ellipsis = "0.7"
 unicode-segmentation = "1.13"
 url = { version = "2" }
 which = "8"
