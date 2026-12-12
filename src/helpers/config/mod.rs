@@ -9,6 +9,7 @@ use std::collections::BTreeSet;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
+use crate::helpers::async_util::blocking;
 pub use known_account::{DEFAULT_API_URL, DEFAULT_CONSOLE_URL, KnownAccount};
 
 const VERSION: u32 = 1;
@@ -101,6 +102,12 @@ impl Config {
         known_orgs.into_iter().cloned().collect()
     }
 
+    pub fn matching_account(&self, account: &KnownAccount) -> Option<&KnownAccount> {
+        self.accounts
+            .iter()
+            .find(|existing| account.matches(existing))
+    }
+
     pub fn update_known_account(&mut self, new: KnownAccount) {
         match self
             .accounts
@@ -159,23 +166,26 @@ impl Config {
 
         let mut config_bytes = serde_json::to_vec_pretty(self).context(ConfigSerdeSnafu)?;
         config_bytes.push(b'\n');
-        tokio::task::spawn_blocking(move || {
-            let mut f = AtomicWriteFile::open(&config_file_path)?;
-            f.write_all(config_bytes.as_slice())?;
-            f.commit()?;
+        blocking("write_config", move || {
+            let mut f = AtomicWriteFile::open(&config_file_path).context(ConfigIoSnafu)?;
+            f.write_all(config_bytes.as_slice())
+                .context(ConfigIoSnafu)?;
+            f.commit().context(ConfigIoSnafu)?;
             Ok(())
         })
-        .await
-        .whatever_context::<_, TaskError>("save config spawn_blocking")?
-        .context(ConfigIoSnafu)?;
+        .await?;
         Ok(())
     }
 }
 
-fn config_file_path() -> Result<PathBuf, TaskError> {
+pub fn config_dir() -> Result<PathBuf, TaskError> {
     ProjectDirs::from("com.galliumcloud", "Gallium Cloud Inc", "gallium-cli")
-        .map(|dirs| dirs.config_dir().join(CONFIG_FILE))
+        .map(|dirs| dirs.config_dir().to_path_buf())
         .ok_or(TaskError::InvalidState {
             reason: "couldn't build config dir",
         })
+}
+
+fn config_file_path() -> Result<PathBuf, TaskError> {
+    Ok(config_dir()?.join(CONFIG_FILE))
 }

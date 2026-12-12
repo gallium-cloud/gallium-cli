@@ -1,4 +1,5 @@
 use crate::helpers::config::{DEFAULT_API_URL, DEFAULT_CONSOLE_URL};
+use crate::helpers::credentials::CredentialStoreArguments;
 use clap::ValueEnum;
 
 #[derive(ValueEnum, Copy, Clone, Debug)]
@@ -25,6 +26,9 @@ pub struct LoginArguments {
 
     #[arg(long, default_value = DEFAULT_CONSOLE_URL, hide = true)]
     console_url: String,
+
+    #[clap(flatten)]
+    pub cred_store: CredentialStoreArguments,
 }
 
 impl LoginArguments {

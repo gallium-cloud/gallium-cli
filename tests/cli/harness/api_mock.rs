@@ -34,3 +34,7 @@ pub fn login_response(org: Value) -> Value {
 pub fn gallium_org() -> Value {
     json!({"name": "Gallium Cloud Inc", "slug": "gallium", "parentOrg": null})
 }
+
+pub fn gallium_demo_org() -> Value {
+    json!({"name": "Gallium Cloud Inc - Demo", "slug": "gallium-demo", "parentOrg": {"name": "Gallium Cloud Inc", "slug": "gallium"}})
+}

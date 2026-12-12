@@ -15,6 +15,18 @@ pub enum TaskError {
     #[snafu(display("Configuration serialization/deserialization error"))]
     ConfigSerde { source: serde_json::Error },
 
+    #[snafu(display("I/O error working with credentials file"))]
+    CredentialsIo { source: std::io::Error },
+
+    #[snafu(display("Credentials serialization/deserialization error"))]
+    CredentialsSerde { source: serde_json::Error },
+
+    #[snafu(display(
+        "Failed to use system keychain. Use `{} login --credential-store file` to store credentials in a file",
+        crate::helpers::cli::exe_display_name()
+    ))]
+    Keychain { source: keyring::Error },
+
     #[snafu(display("Failed to read input for {field}"))]
     UserInputInvalid {
         field: &'static str,
@@ -124,8 +136,8 @@ pub enum TaskError {
         source: std::io::Error,
     },
 
-    #[snafu(display("Background task '{task}' panicked"))]
-    BackgroundTaskPanicked {
+    #[snafu(display("Task '{task}' panicked"))]
+    TaskPanicked {
         task: &'static str,
         source: tokio::task::JoinError,
     },

@@ -1,6 +1,6 @@
 use crate::helpers::output::OutputArgs;
 use crate::task_common::error::{
-    BackgroundTaskPanickedSnafu, ConfirmationDeclinedSnafu, ConfirmationRequiredSnafu, TaskError,
+    ConfirmationDeclinedSnafu, ConfirmationRequiredSnafu, TaskError, TaskPanickedSnafu,
     UserInputInvalidSnafu,
 };
 use snafu::{ResultExt, ensure};
@@ -23,7 +23,7 @@ pub async fn confirm(question: &str, yes: bool, output: &OutputArgs) -> Result<(
             .interact()
     })
     .await
-    .context(BackgroundTaskPanickedSnafu {
+    .context(TaskPanickedSnafu {
         task: "confirmation prompt",
     })?
     .context(UserInputInvalidSnafu {

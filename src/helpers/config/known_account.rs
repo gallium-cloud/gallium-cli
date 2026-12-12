@@ -1,3 +1,4 @@
+use crate::helpers::credentials::CredentialStore;
 use crate::task_common::error::TaskError;
 use crate::tasks::login::LoginArguments;
 use gallium_api_client::models::GalliumLoginResponse;
@@ -15,6 +16,8 @@ pub struct KnownAccount {
     pub api_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub console_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub credential_store: Option<CredentialStore>,
 }
 
 impl KnownAccount {
@@ -33,6 +36,7 @@ impl KnownAccount {
             known_orgs: response.available_org_slugs().unwrap_or_default(),
             api_url: args.stored_api_url(),
             console_url: args.stored_console_url(),
+            credential_store: None,
         })
     }
 
