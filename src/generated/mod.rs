@@ -13,6 +13,7 @@ pub mod app_new;
 pub mod app_restart;
 pub mod app_start;
 pub mod app_stop;
+pub mod app_update;
 pub mod engine_list;
 pub mod engine_status;
 
@@ -55,6 +56,13 @@ pub enum AppCommand {
     Start(app_start::Args),
     /// Restart a container
     Restart(app_restart::Args),
+    /// Update the AppSpec of an app
+    ///
+    /// Stage an updated version of the app's AppSpec into its working definition
+    Update(app_update::Args),
+    /// Manage an app's input variables
+    #[command(subcommand, visible_alias = "inputs")]
+    Input(crate::tasks::app::app_input::AppInputCommand),
 }
 
 #[derive(clap::Subcommand)]
@@ -78,6 +86,10 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Stop(args) => app_stop::run(global_args, args).await,
             AppCommand::Start(args) => app_start::run(global_args, args).await,
             AppCommand::Restart(args) => app_restart::run(global_args, args).await,
+            AppCommand::Update(args) => app_update::run(global_args, args).await,
+            AppCommand::Input(command) => {
+                crate::tasks::app::app_input::app_input_main(global_args, command).await
+            }
         },
         GeneratedAction::Engine(command) => match command {
             EngineCommand::List(args) => engine_list::run(global_args, args).await,

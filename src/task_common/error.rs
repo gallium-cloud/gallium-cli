@@ -92,6 +92,9 @@ pub enum TaskError {
     #[snafu(display("App {name} not found"))]
     AppNotFound { name: String },
 
+    #[snafu(display("Input {key} is given more than once"))]
+    DuplicateInput { key: String },
+
     #[snafu(display("App {name} is ambiguous. Pass --engine {engines}"))]
     AppNameAmbiguous { name: String, engines: String },
 
