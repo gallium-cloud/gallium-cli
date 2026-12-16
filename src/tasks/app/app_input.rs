@@ -16,6 +16,7 @@ pub(crate) enum AppInputCommand {
 #[derive(clap::Args)]
 pub(crate) struct SetArguments {
     /// Name of the app
+    #[arg(value_name = "APP_NAME")]
     name: String,
     /// Inputs to set
     #[arg(required = true, value_name = "KEY=VALUE", value_parser = parse_input)]

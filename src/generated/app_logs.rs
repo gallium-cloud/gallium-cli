@@ -9,6 +9,7 @@ use gallium_api_client::apis::applications_api;
 #[derive(clap::Args)]
 pub struct Args {
     /// Name of the app
+    #[arg(value_name = "APP_NAME")]
     name: String,
     /// Slug of the container engine
     #[arg(long, value_name = "SLUG")]

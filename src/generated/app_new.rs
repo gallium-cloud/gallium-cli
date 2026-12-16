@@ -11,6 +11,7 @@ use gallium_api_client::apis::engines_api;
 #[derive(clap::Args)]
 pub struct Args {
     /// Name of the new app
+    #[arg(value_name = "APP_NAME")]
     name: String,
     /// Identifier of the container engine where the app should be created
     #[arg(long, value_name = "SLUG")]
