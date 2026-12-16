@@ -1,6 +1,6 @@
 use crate::args::{Action, Invocation};
 use crate::task_common::error::TaskError;
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 
 mod api;
 mod args;
@@ -13,6 +13,8 @@ mod tasks_internal;
 #[tokio::main(flavor = "current_thread")]
 #[snafu::report]
 async fn main() -> Result<(), TaskError> {
+    clap_complete::CompleteEnv::with_factory(Invocation::command).complete();
+
     let invocation = Invocation::parse();
 
     match invocation.action {
