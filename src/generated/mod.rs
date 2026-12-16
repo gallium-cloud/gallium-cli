@@ -60,6 +60,9 @@ pub enum AppCommand {
     ///
     /// Stage an updated version of the app's AppSpec into its working definition
     Update(app_update::Args),
+    /// Manage an app's input variables
+    #[command(subcommand, visible_alias = "inputs")]
+    Input(crate::tasks::app::app_input::AppInputCommand),
 }
 
 #[derive(clap::Subcommand)]
@@ -84,6 +87,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Start(args) => app_start::run(global_args, args).await,
             AppCommand::Restart(args) => app_restart::run(global_args, args).await,
             AppCommand::Update(args) => app_update::run(global_args, args).await,
+            AppCommand::Input(command) => {
+                crate::tasks::app::app_input::app_input_main(global_args, command).await
+            }
         },
         GeneratedAction::Engine(command) => match command {
             EngineCommand::List(args) => engine_list::run(global_args, args).await,

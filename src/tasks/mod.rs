@@ -1,3 +1,4 @@
+pub mod app;
 pub mod appspec;
 pub mod export;
 pub mod import;
