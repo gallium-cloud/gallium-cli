@@ -46,7 +46,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
             &serde_json::Value::Null,
             &format!(
                 "{}/{}: provided AppSpec already matches current - no changes made",
-                engine, args.name,
+                engine, args.name
             ),
             &args.output,
         );
@@ -54,7 +54,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
     wait_for_cmd_completion(&api_client, &response.command_id).await?;
     render_result(
         &response,
-        &format!("{}/{}: AppSpec updated.", engine, args.name,),
+        &format!("{}/{}: AppSpec updated.", engine, args.name),
         &args.output,
     )
 }
