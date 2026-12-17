@@ -15,6 +15,15 @@ pub enum GetApplicationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_application_spec`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetApplicationSpecError {
+    Status404(models::ApiError),
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_container_logs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -78,6 +87,49 @@ pub async fn get_application(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetApplicationError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+pub async fn get_application_spec(
+    configuration: &configuration::Configuration,
+    engine_slug: &str,
+    app_name: &str,
+) -> Result<String, Error<GetApplicationSpecError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_engine_slug = engine_slug;
+    let p_path_app_name = app_name;
+
+    let uri_str = format!(
+        "{}/api/engines/{engineSlug}/applications/{appName}/spec",
+        configuration.base_path,
+        engineSlug = crate::apis::urlencode(p_path_engine_slug),
+        appName = crate::apis::urlencode(p_path_app_name)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        Ok(content)
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetApplicationSpecError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
