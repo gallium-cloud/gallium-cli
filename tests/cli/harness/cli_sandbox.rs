@@ -40,11 +40,16 @@ impl CliSandbox {
     }
 
     pub fn spawn(&self, args: &[&str]) -> CliInvocation {
+        self.spawn_with_env(args, &[])
+    }
+
+    pub fn spawn_with_env(&self, args: &[&str], env: &[(&str, &str)]) -> CliInvocation {
         let mut child = Command::new(env!("CARGO_BIN_EXE_ga"))
             .env_clear()
             .env("HOME", self.home())
             .env("USERPROFILE", self.home())
             .env("GALLIUM_CLI_CREDENTIAL_STORE", "file")
+            .envs(env.iter().copied())
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -67,7 +72,11 @@ impl CliSandbox {
     }
 
     pub async fn run(&self, args: &[&str]) -> Outcome {
-        let mut running = self.spawn(args);
+        self.run_with_env(args, &[]).await
+    }
+
+    pub async fn run_with_env(&self, args: &[&str], env: &[(&str, &str)]) -> Outcome {
+        let mut running = self.spawn_with_env(args, env);
         running.close_stdin();
         running.finish().await
     }
