@@ -52,3 +52,18 @@ fn cell(line: &[char], starts: &[usize], n: usize) -> String {
         .map_or(line.len(), |&next| next.min(line.len()));
     line[from..to].iter().collect::<String>().trim().to_string()
 }
+
+/// The value on the line of `text` that is labelled `label`.
+pub fn field<'a>(text: &'a str, label: &str) -> &'a str {
+    text.lines()
+        .find_map(|line| line.strip_prefix(label)?.strip_prefix(':'))
+        .unwrap_or_else(|| panic!("no {label} in:\n{text}"))
+        .trim()
+}
+
+/// The part of `text` under the title `title`, up to the next blank line.
+pub fn section<'a>(text: &'a str, title: &str) -> &'a str {
+    text.split("\n\n")
+        .find_map(|part| part.strip_prefix(title)?.strip_prefix(":\n"))
+        .unwrap_or_else(|| panic!("no {title} in:\n{text}"))
+}

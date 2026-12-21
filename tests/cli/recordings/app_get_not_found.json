@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "app",
+    "get",
+    "cli-greeter",
+    "--engine",
+    "e-ygtjti3dn71iogpd"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/applications/cli-greeter"
+      },
+      "response": {
+        "status": 404,
+        "json": {
+          "code": "not-found",
+          "message": "application \"cli-greeter\" not found",
+          "requestId": null
+        }
+      }
+    }
+  ]
+}

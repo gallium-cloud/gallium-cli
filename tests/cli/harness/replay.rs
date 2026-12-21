@@ -73,7 +73,6 @@ impl CliSandbox {
         sandbox
     }
 
-
     pub async fn start_replaying(recording: &Recording) -> Self {
         let sandbox = Self::start_logged_in().await;
         sandbox.replay(recording).await;

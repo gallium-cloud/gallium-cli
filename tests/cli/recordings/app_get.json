@@ -1,0 +1,147 @@
+{
+  "argv": [
+    "app",
+    "get",
+    "cli-greeter",
+    "--engine",
+    "e-ygtjti3dn71iogpd",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/applications/cli-greeter"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-greeter",
+            "parentResourceId": "246b718e-a164-4871-a2a4-ff909151935c",
+            "applicationId": "a-ygtjtsi3mc781edm",
+            "createdAt": "2026-12-21T13:46:40Z"
+          },
+          "spec": {
+            "version": "v1",
+            "inputs": {
+              "greeting": {
+                "type": "string"
+              }
+            },
+            "containers": {
+              "greeter": {
+                "image": "docker.io/rancher/mirrored-library-busybox:1.37.0",
+                "start_cmd": [
+                  "sh",
+                  "-c",
+                  "echo \"greeting: $GREETING\" && exec sleep 86400"
+                ],
+                "env": [
+                  "GREETING=${inputs.greeting}"
+                ]
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {
+              "greeting": {
+                "type": "string",
+                "value": "3b7d7f12070a",
+                "set": true,
+                "change": "none",
+                "running": {
+                  "type": "string",
+                  "value": "3b7d7f12070a"
+                },
+                "consumers": [
+                  "greeter"
+                ]
+              }
+            },
+            "files": {},
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Running",
+            "observedAt": "2026-12-21T13:47:09.624045740Z",
+            "stagedChanges": {
+              "any": false,
+              "document": false,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": {
+              "id": "lock-1",
+              "sequence": 1,
+              "createdAt": "2026-12-21T13:46:54Z"
+            },
+            "runningSpec": {
+              "version": "v1",
+              "inputs": {
+                "greeting": {
+                  "type": "string"
+                }
+              },
+              "containers": {
+                "greeter": {
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "start_cmd": [
+                    "sh",
+                    "-c",
+                    "echo \"greeting: $GREETING\" && exec sleep 86400"
+                  ],
+                  "env": [
+                    "GREETING=${inputs.greeting}"
+                  ]
+                }
+              }
+            },
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "greeter",
+                "declared": true,
+                "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                "lockfile": "lock-1",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://0f21611d3d7b41155b4958077ae9ccf3ea3eb1c43380d36ee4411563992c4ff3",
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T13:46:55Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}
