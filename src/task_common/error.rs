@@ -95,8 +95,14 @@ pub enum TaskError {
     #[snafu(display("App {name} has no running AppSpec because it has not been deployed"))]
     AppNotDeployed { name: String },
 
-    #[snafu(display("App {name} does not declare a secret input named {key}"))]
+    #[snafu(display("App {name} does not declare secret input {key}"))]
     SecretNotDeclared { name: String, key: String },
+
+    #[snafu(display("App {name} does not declare file {key}"))]
+    FileNotDeclared { name: String, key: String },
+
+    #[snafu(display("File is too large (max size 1 MiB)"))]
+    FileTooLarge,
 
     #[snafu(display(
         "Give the value with --from-file or --from-stdin when there is no terminal or the output is JSON"
