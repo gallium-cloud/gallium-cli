@@ -100,6 +100,10 @@ pub enum AppIngressCommand {
     ///
     /// Shows the rule of each ingress in the app's working definition
     List(app_ingress_list::Args),
+    /// Configure an ingress
+    ///
+    /// Configures how inbound connections should be routed to the app
+    Set(crate::tasks::app::app_ingress::SetArguments),
 }
 
 #[derive(clap::Subcommand)]
@@ -156,6 +160,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             },
             AppCommand::Ingress(command) => match command {
                 AppIngressCommand::List(args) => app_ingress_list::run(global_args, args).await,
+                AppIngressCommand::Set(args) => {
+                    crate::tasks::app::app_ingress::set(global_args, args).await
+                }
             },
             AppCommand::Spec(command) => match command {
                 AppSpecCommand::Get(args) => {

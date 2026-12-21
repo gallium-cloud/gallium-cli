@@ -115,6 +115,15 @@ pub enum TaskError {
     #[snafu(display("Could not encrypt the value"))]
     Encryption { source: age::EncryptError },
 
+    #[snafu(display("App {name} does not declare ingress {ingress}"))]
+    IngressNotDeclared { name: String, ingress: String },
+
+    #[snafu(display("Ingress {ingress} of app {name} targets an undeclared port"))]
+    IngressTargetMissing { name: String, ingress: String },
+
+    #[snafu(display("{reason}"))]
+    IngressRuleInvalid { reason: String },
+
     #[snafu(display("Input {key} is given more than once"))]
     DuplicateInput { key: String },
 
