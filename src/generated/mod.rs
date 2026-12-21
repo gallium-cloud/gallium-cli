@@ -7,6 +7,7 @@ pub mod app_delete;
 pub mod app_deploy;
 pub mod app_discard;
 pub mod app_get;
+pub mod app_ingress_list;
 pub mod app_list;
 pub mod app_logs;
 pub mod app_new;
@@ -65,6 +66,9 @@ pub enum AppCommand {
     /// Manage an app's files
     #[command(subcommand, visible_alias = "files")]
     File(AppFileCommand),
+    /// Manage an app's ingresses
+    #[command(subcommand, visible_alias = "ingresses")]
+    Ingress(AppIngressCommand),
     /// Manage an app's AppSpec
     #[command(subcommand)]
     Spec(AppSpecCommand),
@@ -88,6 +92,14 @@ pub enum AppFileCommand {
     ///
     /// Stage new contents for a file declared in the AppSpec
     Set(crate::tasks::app::app_file::SetArguments),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppIngressCommand {
+    /// List the ingresses of an app
+    ///
+    /// Shows the rule of each ingress in the app's working definition
+    List(app_ingress_list::Args),
 }
 
 #[derive(clap::Subcommand)]
@@ -141,6 +153,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
                 AppFileCommand::Set(args) => {
                     crate::tasks::app::app_file::set(global_args, args).await
                 }
+            },
+            AppCommand::Ingress(command) => match command {
+                AppIngressCommand::List(args) => app_ingress_list::run(global_args, args).await,
             },
             AppCommand::Spec(command) => match command {
                 AppSpecCommand::Get(args) => {

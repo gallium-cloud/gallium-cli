@@ -88,6 +88,11 @@ pub enum View {
         items: &'static str,
         columns: &'static [Column],
     },
+    Map {
+        items: &'static str,
+        key_header: &'static str,
+        columns: &'static [Column],
+    },
     Detail {
         fields: &'static [Field],
     },
@@ -166,6 +171,11 @@ impl<'a> Report<'a> {
                     View::List { items, columns } => {
                         list_text(&response.value, items, columns, now)?
                     }
+                    View::Map {
+                        items,
+                        key_header,
+                        columns,
+                    } => map_text(&response.value, items, key_header, columns, now)?,
                     View::Detail { fields } => detail_text(&response.value, fields, now),
                     View::Lines { items, pointer } => lines_text(&response.value, items, pointer)?,
                 };
@@ -218,6 +228,33 @@ fn list_text(
             columns
                 .iter()
                 .map(|column| cell(item.pointer(column.pointer), column.format, now)),
+        );
+    }
+    Ok(table_text(table))
+}
+
+fn map_text(
+    response: &Value,
+    items: &str,
+    key_header: &str,
+    columns: &[Column],
+    now: DateTime<Utc>,
+) -> Result<String, TaskError> {
+    let Some(items) = response.pointer(items).and_then(Value::as_object) else {
+        whatever!("API response has no map at {items}");
+    };
+    let mut entries: Vec<(&String, &Value)> = items.iter().collect();
+    entries.sort_by_key(|(key, _)| *key);
+
+    let mut table = new_table();
+    table.set_header(std::iter::once(key_header).chain(columns.iter().map(|column| column.header)));
+    for (key, value) in entries {
+        table.add_row(
+            std::iter::once(key.clone()).chain(
+                columns
+                    .iter()
+                    .map(|column| cell(value.pointer(column.pointer), column.format, now)),
+            ),
         );
     }
     Ok(table_text(table))
