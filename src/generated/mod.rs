@@ -66,6 +66,10 @@ pub enum AppCommand {
 
 #[derive(clap::Subcommand)]
 pub enum AppSpecCommand {
+    /// Print the AppSpec of an app
+    ///
+    /// Prints the app's working definition, including any staged changes
+    Get(crate::tasks::app::app_spec::GetArguments),
     /// Update the AppSpec of an app
     ///
     /// Stage an updated version of the app's AppSpec into its working definition
@@ -97,6 +101,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
                 crate::tasks::app::app_input::app_input_main(global_args, command).await
             }
             AppCommand::Spec(command) => match command {
+                AppSpecCommand::Get(args) => {
+                    crate::tasks::app::app_spec::get(global_args, args).await
+                }
                 AppSpecCommand::Update(args) => app_spec_update::run(global_args, args).await,
             },
         },
