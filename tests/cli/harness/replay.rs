@@ -3,7 +3,7 @@ use crate::harness::api_mock::api_request;
 use serde::Deserialize;
 use serde_json::Value;
 use wiremock::ResponseTemplate;
-use wiremock::matchers::{body_json, body_string, query_param};
+use wiremock::matchers::{body_json, body_partial_json, body_string, query_param};
 
 /// A recording of a CLI invocation against the API
 #[derive(Deserialize)]
@@ -24,6 +24,8 @@ struct RecordedRequest {
     path: String,
     query: Option<String>,
     json: Option<Value>,
+    /// The part of a JSON body that is the same each time
+    partial_json: Option<Value>,
     text: Option<String>,
 }
 
@@ -54,6 +56,14 @@ impl Recording {
             .text
             .as_deref()
             .expect("a text request")
+    }
+
+    pub fn response_json_mut(&mut self, exchange: usize) -> &mut Value {
+        self.exchanges[exchange]
+            .response
+            .json
+            .as_mut()
+            .expect("a JSON response")
     }
 
     pub fn response_text(&self, exchange: usize) -> &str {
@@ -98,6 +108,8 @@ impl CliSandbox {
             }
             if let Some(json) = &request.json {
                 mock = mock.and(body_json(json));
+            } else if let Some(json) = &request.partial_json {
+                mock = mock.and(body_partial_json(json));
             } else if let Some(text) = &request.text {
                 mock = mock.and(body_string(text));
             }

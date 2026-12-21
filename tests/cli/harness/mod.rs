@@ -2,6 +2,7 @@ pub mod api_mock;
 pub mod browser_login;
 mod cli_invocation;
 mod cli_sandbox;
+pub mod engine_key;
 pub mod replay;
 pub mod text_table;
 mod token;

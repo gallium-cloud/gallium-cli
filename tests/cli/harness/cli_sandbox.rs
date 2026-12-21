@@ -90,6 +90,19 @@ impl CliSandbox {
         running.finish().await
     }
 
+    /// returns the body of the only request to a path that ends in `suffix`
+    pub async fn request_to(&self, suffix: &str) -> serde_json::Value {
+        let requests = self.api.received_requests().await.unwrap();
+        let mut sent = requests
+            .iter()
+            .filter(|request| request.url.path().ends_with(suffix));
+        let request = sent
+            .next()
+            .unwrap_or_else(|| panic!("no request to {suffix}"));
+        assert!(sent.next().is_none(), "several requests to {suffix}");
+        request.body_json().unwrap()
+    }
+
     /// returns all the request bodies received by the mock server for a given route
     pub async fn requests_for_route(&self, route: &str) -> Vec<serde_json::Value> {
         self.api
