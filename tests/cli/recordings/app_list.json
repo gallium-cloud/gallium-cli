@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "app",
+    "list",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/ce/applications"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "engineSlug": "e-ygt86z4711rieq5y",
+              "engineName": "edge-vm-6eb283b48b06",
+              "engineOnline": true,
+              "name": "cli-echo",
+              "applicationId": "a-ygt86atfkh55czq1",
+              "phase": "Running",
+              "observedAt": "2026-12-16T15:04:52.905683Z",
+              "syncedAt": "2026-12-16T15:04:52.905563Z"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
