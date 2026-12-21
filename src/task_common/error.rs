@@ -95,6 +95,20 @@ pub enum TaskError {
     #[snafu(display("App {name} has no running AppSpec because it has not been deployed"))]
     AppNotDeployed { name: String },
 
+    #[snafu(display("App {name} does not declare a secret input named {key}"))]
+    SecretNotDeclared { name: String, key: String },
+
+    #[snafu(display(
+        "Give the value with --from-file or --from-stdin when there is no terminal or the output is JSON"
+    ))]
+    SecretValueRequired,
+
+    #[snafu(display("The engine returned an encryption key that cannot be used: {reason}"))]
+    EncryptionKeyInvalid { reason: String },
+
+    #[snafu(display("Could not encrypt the value"))]
+    Encryption { source: age::EncryptError },
+
     #[snafu(display("Input {key} is given more than once"))]
     DuplicateInput { key: String },
 
