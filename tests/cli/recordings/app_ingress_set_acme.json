@@ -1,0 +1,284 @@
+{
+  "argv": [
+    "app",
+    "ingress",
+    "set",
+    "cli-ingress",
+    "web",
+    "--engine",
+    "e-ygtjubya44nswzkz",
+    "--hostname",
+    "web.cli.example",
+    "--tls",
+    "acme",
+    "--acme-email",
+    "ops@cli.example"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjubya44nswzkz/applications/cli-ingress"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-ingress",
+            "parentResourceId": "ec6ab5ed-3020-4c09-b3d8-a65152865871",
+            "applicationId": "a-ygtjunjryfarfprt",
+            "createdAt": "2026-12-21T16:57:11Z"
+          },
+          "spec": {
+            "version": "v1",
+            "volumes": {
+              "web-cache": {
+                "shared": false
+              },
+              "web-run": {
+                "shared": false
+              },
+              "raw-cache": {
+                "shared": false
+              },
+              "raw-run": {
+                "shared": false
+              }
+            },
+            "containers": {
+              "web": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "web-cache:/var/cache/nginx",
+                  "web-run:/run"
+                ],
+                "ports": {
+                  "http": {
+                    "type": "HTTP",
+                    "port": 80
+                  }
+                }
+              },
+              "raw": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "raw-cache:/var/cache/nginx",
+                  "raw-run:/run"
+                ],
+                "ports": {
+                  "tcp": {
+                    "type": "TCP",
+                    "port": 80
+                  }
+                }
+              }
+            },
+            "ingresses": {
+              "web": {
+                "container": "web",
+                "port": "http"
+              },
+              "secure": {
+                "container": "web",
+                "port": "http"
+              },
+              "raw": {
+                "container": "raw",
+                "port": "tcp"
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {},
+            "files": {},
+            "ingresses": {
+              "web": {
+                "rule": null,
+                "set": false,
+                "valid": false,
+                "change": "new",
+                "running": null
+              },
+              "secure": {
+                "rule": null,
+                "set": false,
+                "valid": false,
+                "change": "new",
+                "running": null
+              },
+              "raw": {
+                "rule": null,
+                "set": false,
+                "valid": false,
+                "change": "new",
+                "running": null
+              }
+            }
+          },
+          "status": {
+            "phase": "Pending",
+            "observedAt": "2026-12-21T16:57:12.393779512Z",
+            "stagedChanges": {
+              "any": true,
+              "document": true,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 3,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": null,
+            "runningSpec": null,
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [],
+            "jobs": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/api/ce/e-ygtjubya44nswzkz/applications/cli-ingress/ingresses/web",
+        "json": {
+          "acmeClient": "LETS_ENCRYPT_DEFAULT",
+          "hostname": "web.cli.example",
+          "letsEncryptAccountEmail": "ops@cli.example",
+          "listenSource": "host",
+          "protocol": "HTTP",
+          "tlsMode": "acme"
+        }
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtjunj83a6nh8tk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjunj83a6nh8tk"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-8089-27ce3c2e1e2a",
+            "commandSlug": "c-ygtjunj83a6nh8tk",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:57:12.399067Z",
+            "status": "PENDING",
+            "cmdType": "setIngress",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjubya44nswzkz",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-ingress",
+            "newState": null,
+            "requestingUser": {
+              "slug": "NhK8GawgSLO6Pt-kbnOuXABK",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjunj8336q89gx",
+                "status": "PENDING",
+                "cmdType": "createHostnameClaim",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-ingress",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              },
+              {
+                "commandSlug": "c-ygtjunj834gg35jf",
+                "status": "PENDING",
+                "cmdType": "setIngress",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-ingress",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjunj83a6nh8tk"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-8089-27ce3c2e1e2a",
+            "commandSlug": "c-ygtjunj83a6nh8tk",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:57:12.399067Z",
+            "status": "COMPLETE",
+            "cmdType": "setIngress",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjubya44nswzkz",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-ingress",
+            "newState": null,
+            "requestingUser": {
+              "slug": "NhK8GawgSLO6Pt-kbnOuXABK",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjunj8336q89gx",
+                "status": "COMPLETE",
+                "cmdType": "createHostnameClaim",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-ingress",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              },
+              {
+                "commandSlug": "c-ygtjunj834gg35jf",
+                "status": "COMPLETE",
+                "cmdType": "setIngress",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-ingress",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
