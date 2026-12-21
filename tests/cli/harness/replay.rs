@@ -48,6 +48,14 @@ impl Recording {
         self.argv.iter().map(String::as_str).collect()
     }
 
+    pub fn request_text(&self, exchange: usize) -> &str {
+        self.exchanges[exchange]
+            .request
+            .text
+            .as_deref()
+            .expect("a text request")
+    }
+
     pub fn response_json(&self, exchange: usize) -> &Value {
         self.exchanges[exchange]
             .response
@@ -58,10 +66,16 @@ impl Recording {
 }
 
 impl CliSandbox {
-    pub async fn start_replaying(recording: &Recording) -> Self {
+    pub async fn start_logged_in() -> Self {
         let sandbox = Self::start().await;
         sandbox.mock_token().await;
         sandbox.log_in().await;
+        sandbox
+    }
+
+
+    pub async fn start_replaying(recording: &Recording) -> Self {
+        let sandbox = Self::start_logged_in().await;
         sandbox.replay(recording).await;
         sandbox
     }
