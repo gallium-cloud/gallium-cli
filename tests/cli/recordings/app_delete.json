@@ -1,0 +1,114 @@
+{
+  "argv": [
+    "app",
+    "delete",
+    "cli-greeter",
+    "--engine",
+    "e-ygtjti3dn71iogpd",
+    "--yes"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/ce/e-ygtjti3dn71iogpd/applications/cli-greeter"
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtjts3hj9gf1dj7"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3hj9gf1dj7"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-3c4fcc590d3d",
+            "commandSlug": "c-ygtjts3hj9gf1dj7",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:14.384845Z",
+            "status": "IN_PROGRESS",
+            "cmdType": "deleteApplication",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3hj6zxa5f8",
+                "status": "IN_PROGRESS",
+                "cmdType": "deleteApplication",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3hj9gf1dj7"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-3c4fcc590d3d",
+            "commandSlug": "c-ygtjts3hj9gf1dj7",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:14.384845Z",
+            "status": "COMPLETE",
+            "cmdType": "deleteApplication",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3hj6zxa5f8",
+                "status": "COMPLETE",
+                "cmdType": "deleteApplication",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
