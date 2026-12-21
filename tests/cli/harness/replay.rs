@@ -56,6 +56,14 @@ impl Recording {
             .expect("a text request")
     }
 
+    pub fn response_text(&self, exchange: usize) -> &str {
+        self.exchanges[exchange]
+            .response
+            .text
+            .as_deref()
+            .expect("a text response")
+    }
+
     pub fn response_json(&self, exchange: usize) -> &Value {
         self.exchanges[exchange]
             .response
