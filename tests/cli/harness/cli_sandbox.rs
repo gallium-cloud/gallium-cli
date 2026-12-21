@@ -2,7 +2,7 @@ use crate::harness::{CliInvocation, Outcome};
 use std::path::Path;
 use std::process::Stdio;
 use tempfile::TempDir;
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
+use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 use wiremock::matchers::any;
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -80,6 +80,27 @@ impl CliSandbox {
         let mut running = self.spawn_with_env(args, env);
         running.close_stdin();
         running.finish().await
+    }
+
+    pub async fn run_with_stdin(&self, args: &[&str], text: &str) -> Outcome {
+        let mut running = self.spawn(args);
+        let mut stdin = running.stdin.take().unwrap();
+        stdin.write_all(text.as_bytes()).await.unwrap();
+        drop(stdin);
+        running.finish().await
+    }
+
+    /// returns the body of the only request to a path that ends in `suffix`
+    pub async fn request_to(&self, suffix: &str) -> serde_json::Value {
+        let requests = self.api.received_requests().await.unwrap();
+        let mut sent = requests
+            .iter()
+            .filter(|request| request.url.path().ends_with(suffix));
+        let request = sent
+            .next()
+            .unwrap_or_else(|| panic!("no request to {suffix}"));
+        assert!(sent.next().is_none(), "several requests to {suffix}");
+        request.body_json().unwrap()
     }
 
     /// returns all the request bodies received by the mock server for a given route

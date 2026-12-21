@@ -1,0 +1,157 @@
+{
+  "argv": [
+    "app",
+    "spec",
+    "get",
+    "cli-greeter",
+    "--engine",
+    "e-ygtj1ippbxwyrqry",
+    "--running"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtj1ippbxwyrqry/applications/cli-greeter"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-greeter",
+            "parentResourceId": "43070d88-eed1-495b-9be6-9b0fd199d0bd",
+            "applicationId": "a-ygtj1spzdzybuahd",
+            "createdAt": "2026-12-21T16:05:23Z"
+          },
+          "spec": {
+            "version": "v1",
+            "inputs": {
+              "greeting": {
+                "type": "string"
+              }
+            },
+            "containers": {
+              "greeter": {
+                "image": "docker.io/rancher/mirrored-library-busybox:1.37.0",
+                "start_cmd": [
+                  "sh",
+                  "-c",
+                  "echo \"updated 6559f4048e46\" && exec sleep 86400"
+                ],
+                "env": [
+                  "GREETING=${inputs.greeting}"
+                ]
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {
+              "greeting": {
+                "type": "string",
+                "value": "e6b2fd5e9996",
+                "set": true,
+                "change": "none",
+                "running": {
+                  "type": "string",
+                  "value": "e6b2fd5e9996"
+                },
+                "consumers": [
+                  "greeter"
+                ]
+              }
+            },
+            "files": {},
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Running",
+            "observedAt": "2026-12-21T16:05:51.861954660Z",
+            "stagedChanges": {
+              "any": true,
+              "document": true,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": {
+              "id": "lock-1",
+              "sequence": 1,
+              "createdAt": "2026-12-21T16:05:35Z"
+            },
+            "runningSpec": {
+              "version": "v1",
+              "inputs": {
+                "greeting": {
+                  "type": "string"
+                }
+              },
+              "containers": {
+                "greeter": {
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "start_cmd": [
+                    "sh",
+                    "-c",
+                    "echo \"greeting: $GREETING\" && exec sleep 86400"
+                  ],
+                  "env": [
+                    "GREETING=${inputs.greeting}"
+                  ]
+                }
+              }
+            },
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "greeter",
+                "declared": true,
+                "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                "lockfile": "lock-1",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://82d94db2ada26b3b331b550a4c17658c358da29b042f6b5862904eed8041140f",
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T16:05:37Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtj1ippbxwyrqry/applications/cli-greeter/lockfiles/lock-1/spec"
+      },
+      "response": {
+        "status": 200,
+        "text": "version: v1\ninputs:\n  greeting: {type: string}\ncontainers:\n  greeter:\n    image: docker.io/rancher/mirrored-library-busybox:1.37.0\n    start_cmd: [\"sh\", \"-c\", \"echo \\\"greeting: $GREETING\\\" && exec sleep 86400\"]\n    env: [\"GREETING=${inputs.greeting}\"]\n"
+      }
+    }
+  ]
+}

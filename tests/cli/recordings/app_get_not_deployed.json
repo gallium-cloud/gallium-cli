@@ -1,0 +1,86 @@
+{
+  "argv": [
+    "app",
+    "get",
+    "cli-echo",
+    "--engine",
+    "e-ygtj1ippbxwyrqry",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtj1ippbxwyrqry/applications/cli-echo"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-echo",
+            "parentResourceId": "f251d1cc-d766-4d28-994e-2f48135739be",
+            "applicationId": "a-ygtj1seykswpxxbe",
+            "createdAt": "2026-12-21T16:04:36Z"
+          },
+          "spec": {
+            "version": "v1",
+            "containers": {
+              "app": {
+                "image": "docker.io/jmalloc/echo-server:v0.3.7"
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {},
+            "files": {},
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Pending",
+            "observedAt": "2026-12-21T16:04:59.672538279Z",
+            "stagedChanges": {
+              "any": true,
+              "document": true,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": null,
+            "runningSpec": null,
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "app",
+                "declared": true,
+                "image": "docker.io/jmalloc/echo-server@sha256:c87f80de8dbb976a59b228fc9ecf257e0574c6f760c2f1c5f05f64c7ac7fbc1e",
+                "lockfile": null,
+                "restarts": 0,
+                "current": null,
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}

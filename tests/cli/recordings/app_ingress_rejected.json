@@ -1,0 +1,316 @@
+{
+  "argv": [
+    "app",
+    "ingress",
+    "set",
+    "cli-ingress",
+    "--engine",
+    "e-ygtjubya44nswzkz",
+    "other",
+    "--listen-port",
+    "18080"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjubya44nswzkz/applications/cli-ingress"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-ingress",
+            "parentResourceId": "ec6ab5ed-3020-4c09-b3d8-a65152865871",
+            "applicationId": "a-ygtjunjryfarfprt",
+            "createdAt": "2026-12-21T16:57:11Z"
+          },
+          "spec": {
+            "version": "v1",
+            "volumes": {
+              "web-cache": {
+                "shared": false
+              },
+              "web-run": {
+                "shared": false
+              },
+              "raw-cache": {
+                "shared": false
+              },
+              "raw-run": {
+                "shared": false
+              }
+            },
+            "containers": {
+              "web": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "web-cache:/var/cache/nginx",
+                  "web-run:/run"
+                ],
+                "ports": {
+                  "http": {
+                    "type": "HTTP",
+                    "port": 80
+                  }
+                }
+              },
+              "raw": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "raw-cache:/var/cache/nginx",
+                  "raw-run:/run"
+                ],
+                "ports": {
+                  "tcp": {
+                    "type": "TCP",
+                    "port": 80
+                  }
+                }
+              }
+            },
+            "ingresses": {
+              "web": {
+                "container": "web",
+                "port": "http"
+              },
+              "secure": {
+                "container": "web",
+                "port": "http"
+              },
+              "raw": {
+                "container": "raw",
+                "port": "tcp"
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {},
+            "files": {},
+            "ingresses": {
+              "web": {
+                "rule": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "web.cli.example",
+                  "tlsMode": "disabled"
+                },
+                "set": true,
+                "valid": true,
+                "change": "none",
+                "running": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "web.cli.example",
+                  "tlsMode": "disabled"
+                }
+              },
+              "secure": {
+                "rule": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "secure.cli.example",
+                  "tlsMode": "selfSigned"
+                },
+                "set": true,
+                "valid": true,
+                "change": "none",
+                "running": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "secure.cli.example",
+                  "tlsMode": "selfSigned"
+                }
+              },
+              "raw": {
+                "rule": {
+                  "protocol": "TCP",
+                  "listenSource": "host",
+                  "listenPort": 18080
+                },
+                "set": true,
+                "valid": true,
+                "change": "none",
+                "running": {
+                  "protocol": "TCP",
+                  "listenSource": "host",
+                  "listenPort": 18080
+                }
+              }
+            }
+          },
+          "status": {
+            "phase": "Running",
+            "observedAt": "2026-12-21T16:57:33.688334161Z",
+            "stagedChanges": {
+              "any": false,
+              "document": false,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": {
+              "id": "lock-1",
+              "sequence": 1,
+              "createdAt": "2026-12-21T16:57:28Z"
+            },
+            "runningSpec": {
+              "version": "v1",
+              "volumes": {
+                "web-cache": {
+                  "shared": false
+                },
+                "web-run": {
+                  "shared": false
+                },
+                "raw-cache": {
+                  "shared": false
+                },
+                "raw-run": {
+                  "shared": false
+                }
+              },
+              "containers": {
+                "web": {
+                  "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                  "volumes": [
+                    "web-cache:/var/cache/nginx",
+                    "web-run:/run"
+                  ],
+                  "ports": {
+                    "http": {
+                      "type": "HTTP",
+                      "port": 80
+                    }
+                  }
+                },
+                "raw": {
+                  "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                  "volumes": [
+                    "raw-cache:/var/cache/nginx",
+                    "raw-run:/run"
+                  ],
+                  "ports": {
+                    "tcp": {
+                      "type": "TCP",
+                      "port": 80
+                    }
+                  }
+                }
+              },
+              "ingresses": {
+                "web": {
+                  "container": "web",
+                  "port": "http"
+                },
+                "secure": {
+                  "container": "web",
+                  "port": "http"
+                },
+                "raw": {
+                  "container": "raw",
+                  "port": "tcp"
+                }
+              }
+            },
+            "orphanedSecrets": [],
+            "volumes": [
+              {
+                "name": "raw-cache",
+                "phase": "Attached",
+                "sizeBytes": null,
+                "mountedBy": [
+                  "raw"
+                ]
+              },
+              {
+                "name": "raw-run",
+                "phase": "Attached",
+                "sizeBytes": null,
+                "mountedBy": [
+                  "raw"
+                ]
+              },
+              {
+                "name": "web-cache",
+                "phase": "Attached",
+                "sizeBytes": null,
+                "mountedBy": [
+                  "web"
+                ]
+              },
+              {
+                "name": "web-run",
+                "phase": "Attached",
+                "sizeBytes": null,
+                "mountedBy": [
+                  "web"
+                ]
+              }
+            ],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "web",
+                "declared": true,
+                "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                "lockfile": "lock-1",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://c691f1f5df2d7bb7e402122e17913ae186ccdc046610c019e83f382164dc3305",
+                  "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T16:57:32Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              },
+              {
+                "name": "raw",
+                "declared": true,
+                "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                "lockfile": "lock-1",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://a4f9dde2daf0ff2f6a8c24f2ee99d442ad9284cb8603f35e7c38a5b4a3aa5057",
+                  "image": "docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T16:57:32Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}

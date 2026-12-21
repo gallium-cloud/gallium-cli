@@ -1,0 +1,161 @@
+{
+  "argv": [
+    "app",
+    "ingress",
+    "list",
+    "cli-ingress",
+    "--engine",
+    "e-ygtjubya44nswzkz",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjubya44nswzkz/applications/cli-ingress"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-ingress",
+            "parentResourceId": "ec6ab5ed-3020-4c09-b3d8-a65152865871",
+            "applicationId": "a-ygtjunjryfarfprt",
+            "createdAt": "2026-12-21T16:57:11Z"
+          },
+          "spec": {
+            "version": "v1",
+            "volumes": {
+              "web-cache": {
+                "shared": false
+              },
+              "web-run": {
+                "shared": false
+              },
+              "raw-cache": {
+                "shared": false
+              },
+              "raw-run": {
+                "shared": false
+              }
+            },
+            "containers": {
+              "web": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "web-cache:/var/cache/nginx",
+                  "web-run:/run"
+                ],
+                "ports": {
+                  "http": {
+                    "type": "HTTP",
+                    "port": 80
+                  }
+                }
+              },
+              "raw": {
+                "image": "docker.io/library/nginx:1.28-alpine",
+                "volumes": [
+                  "raw-cache:/var/cache/nginx",
+                  "raw-run:/run"
+                ],
+                "ports": {
+                  "tcp": {
+                    "type": "TCP",
+                    "port": 80
+                  }
+                }
+              }
+            },
+            "ingresses": {
+              "web": {
+                "container": "web",
+                "port": "http"
+              },
+              "secure": {
+                "container": "web",
+                "port": "http"
+              },
+              "raw": {
+                "container": "raw",
+                "port": "tcp"
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {},
+            "files": {},
+            "ingresses": {
+              "web": {
+                "rule": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "web.cli.example",
+                  "tlsMode": "disabled"
+                },
+                "set": true,
+                "valid": true,
+                "change": "new",
+                "running": null
+              },
+              "secure": {
+                "rule": {
+                  "protocol": "HTTP",
+                  "listenSource": "host",
+                  "hostname": "secure.cli.example",
+                  "tlsMode": "selfSigned"
+                },
+                "set": true,
+                "valid": true,
+                "change": "new",
+                "running": null
+              },
+              "raw": {
+                "rule": {
+                  "protocol": "TCP",
+                  "listenSource": "host",
+                  "listenPort": 18080
+                },
+                "set": true,
+                "valid": true,
+                "change": "new",
+                "running": null
+              }
+            }
+          },
+          "status": {
+            "phase": "Pending",
+            "observedAt": "2026-12-21T16:57:16.751975873Z",
+            "stagedChanges": {
+              "any": true,
+              "document": true,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 3,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": null,
+            "runningSpec": null,
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}
