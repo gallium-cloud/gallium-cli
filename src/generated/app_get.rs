@@ -137,6 +137,47 @@ static CONDITIONS: Section = Section {
     },
 };
 
+static INGRESSES: Section = Section {
+    name: None,
+    title: Some("Ingresses"),
+    view: View::Map {
+        items: "/configuration/ingresses",
+        key_header: "NAME",
+        columns: &[
+            Column {
+                header: "PROTOCOL",
+                pointer: "/rule/protocol",
+                format: Format::Text,
+            },
+            Column {
+                header: "HOSTNAME",
+                pointer: "/rule/hostname",
+                format: Format::Text,
+            },
+            Column {
+                header: "PORT",
+                pointer: "/rule/listenPort",
+                format: Format::Text,
+            },
+            Column {
+                header: "TLS",
+                pointer: "/rule/tlsMode",
+                format: Format::Text,
+            },
+            Column {
+                header: "SET",
+                pointer: "/set",
+                format: Format::Boolean,
+            },
+            Column {
+                header: "CHANGE",
+                pointer: "/change",
+                format: Format::Text,
+            },
+        ],
+    },
+};
+
 pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskError> {
     let api_client = global_args.build_authed_api_client().await?;
     let engine = app_engine(
@@ -153,6 +194,6 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
         crate::api::path_param(&args.name)?,
     )
     .await?;
-    report.add_views(&[&SECTION, &CONTAINERS, &CONDITIONS], &response)?;
+    report.add_views(&[&SECTION, &CONTAINERS, &CONDITIONS, &INGRESSES], &response)?;
     report.print()
 }
