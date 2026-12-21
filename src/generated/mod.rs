@@ -11,9 +11,9 @@ pub mod app_list;
 pub mod app_logs;
 pub mod app_new;
 pub mod app_restart;
+pub mod app_spec_update;
 pub mod app_start;
 pub mod app_stop;
-pub mod app_update;
 pub mod engine_list;
 pub mod engine_status;
 
@@ -56,13 +56,34 @@ pub enum AppCommand {
     Start(app_start::Args),
     /// Restart a container
     Restart(app_restart::Args),
+    /// Manage an app's input variables
+    #[command(subcommand, visible_alias = "inputs")]
+    Input(AppInputCommand),
+    /// Manage an app's AppSpec
+    #[command(subcommand)]
+    Spec(AppSpecCommand),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppInputCommand {
+    /// Set the values of string inputs
+    Set(crate::tasks::app::app_input::SetArguments),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppSpecCommand {
+    /// Print the AppSpec of an app
+    ///
+    /// Prints the app's working definition, including any staged changes
+    Get(crate::tasks::app::app_spec::GetArguments),
+    /// Validate an AppSpec file
+    ///
+    /// Alias of `ga app-spec validate`
+    Validate(crate::tasks::appspec::ValidateArguments),
     /// Update the AppSpec of an app
     ///
     /// Stage an updated version of the app's AppSpec into its working definition
-    Update(app_update::Args),
-    /// Manage an app's input variables
-    #[command(subcommand, visible_alias = "inputs")]
-    Input(crate::tasks::app::app_input::AppInputCommand),
+    Update(app_spec_update::Args),
 }
 
 #[derive(clap::Subcommand)]
@@ -86,10 +107,20 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Stop(args) => app_stop::run(global_args, args).await,
             AppCommand::Start(args) => app_start::run(global_args, args).await,
             AppCommand::Restart(args) => app_restart::run(global_args, args).await,
-            AppCommand::Update(args) => app_update::run(global_args, args).await,
-            AppCommand::Input(command) => {
-                crate::tasks::app::app_input::app_input_main(global_args, command).await
-            }
+            AppCommand::Input(command) => match command {
+                AppInputCommand::Set(args) => {
+                    crate::tasks::app::app_input::set(global_args, args).await
+                }
+            },
+            AppCommand::Spec(command) => match command {
+                AppSpecCommand::Get(args) => {
+                    crate::tasks::app::app_spec::get(global_args, args).await
+                }
+                AppSpecCommand::Validate(args) => {
+                    crate::tasks::appspec::validate(global_args, args).await
+                }
+                AppSpecCommand::Update(args) => app_spec_update::run(global_args, args).await,
+            },
         },
         GeneratedAction::Engine(command) => match command {
             EngineCommand::List(args) => engine_list::run(global_args, args).await,

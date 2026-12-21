@@ -19,6 +19,12 @@ pub struct OutputArgs {
 }
 
 impl OutputArgs {
+    pub fn text() -> Self {
+        Self {
+            output: OutputFormat::Text,
+        }
+    }
+
     pub fn is_json(&self) -> bool {
         matches!(self.output, OutputFormat::Json)
     }

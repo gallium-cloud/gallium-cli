@@ -2,13 +2,19 @@
 
 use crate::args::GlobalArguments;
 use crate::helpers::cmd::cmd_completion::wait_for_cmd_completion;
-use crate::helpers::document::read_document;
 use crate::helpers::engine::app_engine;
+use crate::helpers::file_arg::FileArg;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::TaskError;
 use gallium_api_client::apis::engines_api;
 
 #[derive(clap::Args)]
+#[command(group(FileArg::required_with([])))]
+#[command(mut_arg(FileArg::FROM_FILE, FileArg::help("Updated AppSpec to apply")))]
+#[command(mut_arg(
+    FileArg::FROM_STDIN,
+    FileArg::help("Read the updated AppSpec to apply from standard input")
+))]
 pub struct Args {
     /// Name of the app
     #[arg(value_name = "APP_NAME")]
@@ -16,9 +22,8 @@ pub struct Args {
     /// Slug of the container engine
     #[arg(long, value_name = "SLUG")]
     engine: Option<String>,
-    /// Updated AppSpec to apply
-    #[arg(short = 'f', long, value_name = "PATH")]
-    file: std::path::PathBuf,
+    #[command(flatten)]
+    source: FileArg,
     #[command(flatten)]
     output: OutputArgs,
 }
@@ -32,7 +37,11 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
         &args.output,
     )
     .await?;
-    let body = read_document(&args.file).await?;
+    let Some(body) = args.source.read_text().await? else {
+        return Err(TaskError::RequiredParameterMissing {
+            reason: "--from-file or --from-stdin",
+        });
+    };
     let response = engines_api::put_application_spec(
         api_client.config(),
         crate::api::path_param(&engine)?,
@@ -46,7 +55,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
             &serde_json::Value::Null,
             &format!(
                 "{}/{}: provided AppSpec already matches current - no changes made",
-                engine, args.name,
+                engine, args.name
             ),
             &args.output,
         );
@@ -54,7 +63,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
     wait_for_cmd_completion(&api_client, &response.command_id).await?;
     render_result(
         &response,
-        &format!("{}/{}: AppSpec updated.", engine, args.name,),
+        &format!("{}/{}: AppSpec updated.", engine, args.name),
         &args.output,
     )
 }

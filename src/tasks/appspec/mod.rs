@@ -1,15 +1,14 @@
 use crate::args::GlobalArguments;
-use crate::helpers::document::read_document;
+use crate::helpers::file_arg::FileArg;
 use crate::helpers::output::{OutputArgs, render_result};
-use crate::task_common::error::{AppSpecInvalidSnafu, TaskError};
+use crate::task_common::error::{AppSpecInvalidSnafu, RequiredParameterMissingSnafu, TaskError};
 use annotate_snippets::renderer::DecorStyle;
 use annotate_snippets::{AnnotationKind, Group, Level, Origin, Renderer, Snippet};
 use gallium_api_client::apis::app_spec_api;
 use gallium_api_client::models::{AppSpecValidation, Issue, Severity};
-use snafu::ensure;
+use snafu::{OptionExt, ensure};
 use std::io::IsTerminal;
 use std::ops::Range;
-use std::path::PathBuf;
 
 #[derive(clap::Subcommand)]
 pub(crate) enum AppSpecCommand {
@@ -18,10 +17,18 @@ pub(crate) enum AppSpecCommand {
 }
 
 #[derive(clap::Args)]
+#[command(group(FileArg::required()))]
+#[command(mut_arg(
+    FileArg::FROM_FILE,
+    FileArg::help("File containing the AppSpec to validate")
+))]
+#[command(mut_arg(
+    FileArg::FROM_STDIN,
+    FileArg::help("Read the AppSpec to validate from standard input")
+))]
 pub(crate) struct ValidateArguments {
-    /// File containing the AppSpec to validate
-    #[arg(short = 'f', long, value_name = "PATH")]
-    file: PathBuf,
+    #[command(flatten)]
+    source: FileArg,
     #[command(flatten)]
     output: OutputArgs,
 }
@@ -35,8 +42,17 @@ pub(crate) async fn app_spec_main(
     }
 }
 
-async fn validate(global_args: &GlobalArguments, args: ValidateArguments) -> Result<(), TaskError> {
-    let document = read_document(&args.file).await?;
+pub(crate) async fn validate(
+    global_args: &GlobalArguments,
+    args: ValidateArguments,
+) -> Result<(), TaskError> {
+    let document = args
+        .source
+        .read_text()
+        .await?
+        .context(RequiredParameterMissingSnafu {
+            reason: "--from-file or --from-stdin",
+        })?;
     let api_client = global_args.build_unauthed_api_client().await?;
     let validation = app_spec_api::validate_app_spec(api_client.config(), &document).await?;
 
@@ -45,11 +61,11 @@ async fn validate(global_args: &GlobalArguments, args: ValidateArguments) -> Res
     } else {
         Renderer::plain()
     };
-    let path = args.file.display().to_string();
+    let path = args.source.name();
     let text = report(&validation, &document, &path, &renderer);
     render_result(&validation, &text, &args.output)?;
 
-    ensure!(validation.valid, AppSpecInvalidSnafu { path: args.file });
+    ensure!(validation.valid, AppSpecInvalidSnafu { path });
     Ok(())
 }
 
