@@ -7,12 +7,6 @@ use gallium_api_client::apis::engines_api;
 use snafu::ensure;
 use std::collections::HashMap;
 
-#[derive(clap::Subcommand)]
-pub(crate) enum AppInputCommand {
-    /// Set the values of string inputs
-    Set(SetArguments),
-}
-
 #[derive(clap::Args)]
 pub(crate) struct SetArguments {
     /// Name of the app
@@ -28,16 +22,10 @@ pub(crate) struct SetArguments {
     output: OutputArgs,
 }
 
-pub(crate) async fn app_input_main(
+pub(crate) async fn set(
     global_args: &GlobalArguments,
-    command: AppInputCommand,
+    args: SetArguments,
 ) -> Result<(), TaskError> {
-    match command {
-        AppInputCommand::Set(args) => set(global_args, args).await,
-    }
-}
-
-async fn set(global_args: &GlobalArguments, args: SetArguments) -> Result<(), TaskError> {
     let values = input_values(args.inputs)?;
     let count = match values.len() {
         1 => "1 input".to_string(),

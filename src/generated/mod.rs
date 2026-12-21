@@ -58,10 +58,16 @@ pub enum AppCommand {
     Restart(app_restart::Args),
     /// Manage an app's input variables
     #[command(subcommand, visible_alias = "inputs")]
-    Input(crate::tasks::app::app_input::AppInputCommand),
+    Input(AppInputCommand),
     /// Manage an app's AppSpec
     #[command(subcommand)]
     Spec(AppSpecCommand),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppInputCommand {
+    /// Set the values of string inputs
+    Set(crate::tasks::app::app_input::SetArguments),
 }
 
 #[derive(clap::Subcommand)]
@@ -97,9 +103,11 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Stop(args) => app_stop::run(global_args, args).await,
             AppCommand::Start(args) => app_start::run(global_args, args).await,
             AppCommand::Restart(args) => app_restart::run(global_args, args).await,
-            AppCommand::Input(command) => {
-                crate::tasks::app::app_input::app_input_main(global_args, command).await
-            }
+            AppCommand::Input(command) => match command {
+                AppInputCommand::Set(args) => {
+                    crate::tasks::app::app_input::set(global_args, args).await
+                }
+            },
             AppCommand::Spec(command) => match command {
                 AppSpecCommand::Get(args) => {
                     crate::tasks::app::app_spec::get(global_args, args).await
