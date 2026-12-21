@@ -1,0 +1,171 @@
+{
+  "argv": [
+    "app",
+    "file",
+    "set",
+    "cli-reader",
+    "other",
+    "--engine",
+    "e-ygtj1h4torajg67p",
+    "-f",
+    "value.txt"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtj1h4torajg67p/applications/cli-reader"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-reader",
+            "parentResourceId": "e9679ecd-1603-4d3f-82f7-04478a4a069f",
+            "applicationId": "a-ygtj17h1cbqdds1s",
+            "createdAt": "2026-12-21T16:38:00Z"
+          },
+          "spec": {
+            "version": "v1",
+            "inputs": {
+              "token": {
+                "type": "secret"
+              }
+            },
+            "files": {
+              "config": null
+            },
+            "containers": {
+              "reader": {
+                "image": "docker.io/rancher/mirrored-library-busybox:1.37.0",
+                "files": [
+                  "config:/etc/reader/config"
+                ],
+                "start_cmd": [
+                  "sh",
+                  "-c",
+                  "echo \"token: $TOKEN\" && cat /etc/reader/config && exec sleep 86400"
+                ],
+                "env": [
+                  "TOKEN=${inputs.token}"
+                ]
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {
+              "token": {
+                "type": "secret",
+                "value": null,
+                "set": true,
+                "change": "none",
+                "running": {
+                  "type": "secret",
+                  "value": null
+                },
+                "consumers": [
+                  "reader"
+                ]
+              }
+            },
+            "files": {
+              "config": {
+                "change": "none",
+                "size": 20,
+                "sha256": "sha256:c63ded4b6c712144a956fb7d83b6ab1cac9c3bb0f0fa61b6308e51d417e349f8",
+                "running": {
+                  "size": 20,
+                  "sha256": "sha256:c63ded4b6c712144a956fb7d83b6ab1cac9c3bb0f0fa61b6308e51d417e349f8"
+                }
+              }
+            },
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Running",
+            "observedAt": "2026-12-21T16:38:44.456926101Z",
+            "stagedChanges": {
+              "any": false,
+              "document": false,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": {
+              "id": "lock-2",
+              "sequence": 2,
+              "createdAt": "2026-12-21T16:38:29Z"
+            },
+            "runningSpec": {
+              "version": "v1",
+              "inputs": {
+                "token": {
+                  "type": "secret"
+                }
+              },
+              "files": {
+                "config": null
+              },
+              "containers": {
+                "reader": {
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "files": [
+                    "config:/etc/reader/config"
+                  ],
+                  "start_cmd": [
+                    "sh",
+                    "-c",
+                    "echo \"token: $TOKEN\" && cat /etc/reader/config && exec sleep 86400"
+                  ],
+                  "env": [
+                    "TOKEN=${inputs.token}"
+                  ]
+                }
+              }
+            },
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "reader",
+                "declared": true,
+                "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                "lockfile": "lock-2",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://1aaa44fc731bcbd91fe16ea22315bfc3790e95324654a185226bccc0684477e1",
+                  "image": "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T16:38:30Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}

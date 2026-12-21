@@ -1,0 +1,228 @@
+{
+  "argv": [
+    "app",
+    "file",
+    "set",
+    "cli-reader",
+    "config",
+    "--engine",
+    "e-ygtj1h4torajg67p",
+    "--from-stdin"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtj1h4torajg67p/applications/cli-reader"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-reader",
+            "parentResourceId": "e9679ecd-1603-4d3f-82f7-04478a4a069f",
+            "applicationId": "a-ygtj17h1cbqdds1s",
+            "createdAt": "2026-12-21T16:38:00Z"
+          },
+          "spec": {
+            "version": "v1",
+            "inputs": {
+              "token": {
+                "type": "secret"
+              }
+            },
+            "files": {
+              "config": null
+            },
+            "containers": {
+              "reader": {
+                "image": "docker.io/rancher/mirrored-library-busybox:1.37.0",
+                "files": [
+                  "config:/etc/reader/config"
+                ],
+                "start_cmd": [
+                  "sh",
+                  "-c",
+                  "echo \"token: $TOKEN\" && cat /etc/reader/config && exec sleep 86400"
+                ],
+                "env": [
+                  "TOKEN=${inputs.token}"
+                ]
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {
+              "token": {
+                "type": "secret",
+                "value": null,
+                "set": true,
+                "change": "new",
+                "running": null,
+                "consumers": []
+              }
+            },
+            "files": {
+              "config": {
+                "change": "new",
+                "size": null,
+                "sha256": null,
+                "running": null
+              }
+            },
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Pending",
+            "observedAt": "2026-12-21T16:38:01.540196931Z",
+            "stagedChanges": {
+              "any": true,
+              "document": true,
+              "inputs": {
+                "new": 1,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 1,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": null,
+            "runningSpec": null,
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [],
+            "jobs": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/ce/e-ygtj1h4torajg67p/encryption-keys",
+        "partial_json": {}
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "keyId": "enc-key-qftlpghgco",
+          "recipient": "age1f8m4du4eeemvzk5gdcntfl5trjesqxnwf8sguhyh4h5zmmr73fnqdlryuk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/api/ce/e-ygtj1h4torajg67p/applications/cli-reader/files/config",
+        "partial_json": {
+          "keyId": "enc-key-qftlpghgco"
+        }
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtj17hash4xqaop"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtj17hash4xqaop"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-8077-98b734f7620d",
+            "commandSlug": "c-ygtj17hash4xqaop",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:38:01.655982Z",
+            "status": "PENDING",
+            "cmdType": "putFile",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtj1h4torajg67p",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-reader",
+            "newState": null,
+            "requestingUser": {
+              "slug": "cxzyOTmfThevBJPiChXXGQAu",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtj17has66j43kh",
+                "status": "PENDING",
+                "cmdType": "putFile",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-reader",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtj17hash4xqaop"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-8077-98b734f7620d",
+            "commandSlug": "c-ygtj17hash4xqaop",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:38:01.655982Z",
+            "status": "COMPLETE",
+            "cmdType": "putFile",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtj1h4torajg67p",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-reader",
+            "newState": null,
+            "requestingUser": {
+              "slug": "cxzyOTmfThevBJPiChXXGQAu",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtj17has66j43kh",
+                "status": "COMPLETE",
+                "cmdType": "putFile",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-reader",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
