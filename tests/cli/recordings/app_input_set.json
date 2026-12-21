@@ -1,0 +1,118 @@
+{
+  "argv": [
+    "app",
+    "input",
+    "set",
+    "cli-greeter",
+    "greeting=3b7d7f12070a",
+    "--engine",
+    "e-ygtjti3dn71iogpd"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/ce/e-ygtjti3dn71iogpd/applications/cli-greeter/inputs",
+        "json": {
+          "greeting": "3b7d7f12070a"
+        }
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtjtsi5g6bprq3d"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjtsi5g6bprq3d"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80da-bb3782d23b23",
+            "commandSlug": "c-ygtjtsi5g6bprq3d",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:46:41.337421Z",
+            "status": "PENDING",
+            "cmdType": "setInputs",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjtsi5g6bkks4b",
+                "status": "PENDING",
+                "cmdType": "setInputs",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjtsi5g6bprq3d"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80da-bb3782d23b23",
+            "commandSlug": "c-ygtjtsi5g6bprq3d",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:46:41.337421Z",
+            "status": "COMPLETE",
+            "cmdType": "setInputs",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjtsi5g6bkks4b",
+                "status": "COMPLETE",
+                "cmdType": "setInputs",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

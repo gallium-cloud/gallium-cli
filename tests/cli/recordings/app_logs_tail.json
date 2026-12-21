@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "app",
+    "logs",
+    "cli-echo",
+    "--engine",
+    "e-ygtjti3dn71iogpd",
+    "--container",
+    "app",
+    "--tail",
+    "1"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/applications/cli-echo/containers/app/logs",
+        "query": "tail=1"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "observedAt": "2026-12-21T13:46:38.956569623Z",
+          "container": "app",
+          "instance": "containerd://cef5c5b79844df7c165cf5ad08df23db2f673d72eaf6f551f80c03a30a4653dc",
+          "events": [
+            {
+              "type": "line",
+              "timestamp": "2026-12-21T13:46:33.590358577Z",
+              "text": "Echo server listening on port 8080."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

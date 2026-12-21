@@ -1,0 +1,136 @@
+{
+  "argv": [
+    "app",
+    "get",
+    "cli-echo"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/ce/applications"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "engineSlug": "e-ygtjti3dn71iogpd",
+              "engineName": "edge-vm-8aa9c27b402c",
+              "engineOnline": true,
+              "name": "cli-echo",
+              "applicationId": "a-ygtjts1d3cc198gw",
+              "phase": "Running",
+              "observedAt": "2026-12-21T13:47:06.667991Z",
+              "syncedAt": "2026-12-21T13:47:06.667817Z"
+            },
+            {
+              "engineSlug": "e-ygtjti3dn71iogpd",
+              "engineName": "edge-vm-8aa9c27b402c",
+              "engineOnline": true,
+              "name": "cli-greeter",
+              "applicationId": "a-ygtjtsi3mc781edm",
+              "phase": "Running",
+              "observedAt": "2026-12-21T13:47:06.667991Z",
+              "syncedAt": "2026-12-21T13:47:06.667817Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/applications/cli-echo"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "name": "cli-echo",
+            "parentResourceId": "d03f0cf2-d613-46dc-a511-3a9d1ca29126",
+            "applicationId": "a-ygtjts1d3cc198gw",
+            "createdAt": "2026-12-21T13:46:10Z"
+          },
+          "spec": {
+            "version": "v1",
+            "containers": {
+              "app": {
+                "image": "docker.io/jmalloc/echo-server:v0.3.7"
+              }
+            }
+          },
+          "configuration": {
+            "inputs": {},
+            "files": {},
+            "ingresses": {}
+          },
+          "status": {
+            "phase": "Running",
+            "observedAt": "2026-12-21T13:47:09.761379583Z",
+            "stagedChanges": {
+              "any": false,
+              "document": false,
+              "inputs": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "files": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              },
+              "ingresses": {
+                "new": 0,
+                "updated": 0,
+                "removed": 0
+              }
+            },
+            "runningLockfile": {
+              "id": "lock-1",
+              "sequence": 1,
+              "createdAt": "2026-12-21T13:46:32Z"
+            },
+            "runningSpec": {
+              "version": "v1",
+              "containers": {
+                "app": {
+                  "image": "docker.io/jmalloc/echo-server@sha256:c87f80de8dbb976a59b228fc9ecf257e0574c6f760c2f1c5f05f64c7ac7fbc1e"
+                }
+              }
+            },
+            "orphanedSecrets": [],
+            "volumes": [],
+            "conditions": [],
+            "containers": [
+              {
+                "name": "app",
+                "declared": true,
+                "image": "docker.io/jmalloc/echo-server@sha256:c87f80de8dbb976a59b228fc9ecf257e0574c6f760c2f1c5f05f64c7ac7fbc1e",
+                "lockfile": "lock-1",
+                "restarts": 0,
+                "current": {
+                  "id": "containerd://6c5a2b6a3ff27af4ea37f9c38f0f8023d74aa6c5d8ce4e7e523c598cc18a1b7c",
+                  "image": "docker.io/jmalloc/echo-server@sha256:c87f80de8dbb976a59b228fc9ecf257e0574c6f760c2f1c5f05f64c7ac7fbc1e",
+                  "state": "running",
+                  "reason": null,
+                  "message": null,
+                  "ready": true,
+                  "startedAt": "2026-12-21T13:46:39Z",
+                  "finishedAt": null,
+                  "exitCode": null
+                },
+                "previous": null,
+                "health": {
+                  "state": "Unknown"
+                }
+              }
+            ],
+            "jobs": []
+          }
+        }
+      }
+    }
+  ]
+}

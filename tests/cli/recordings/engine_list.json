@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "engine",
+    "list",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/hosts",
+        "query": "hasContainerEngine=true"
+      },
+      "response": {
+        "status": 200,
+        "json": [
+          {
+            "name": "edge-vm-8aa9c27b402c",
+            "description": "",
+            "online": true,
+            "hostState": "ONLINE",
+            "statusText": "Online",
+            "availableActions": {
+              "createVm": true,
+              "guestStateChange": true,
+              "archiveHost": false,
+              "hostOsUpdate": false,
+              "backupSend": true,
+              "backupRecv": false,
+              "backupPoolProvision": true,
+              "primaryPoolProvision": false
+            },
+            "vmCountTotal": 0,
+            "vmCountRunning": 0,
+            "hostOsUpdateAvailable": false,
+            "hostOsVersionCurrent": null,
+            "hostOsVersionCurrentFriendlyName": null,
+            "hostOsVersionAvailable": null,
+            "hostOsVersionAvailableFriendlyName": null,
+            "licenseMode": "EDGE",
+            "hasContainerEngine": true,
+            "osVariantId": "ce",
+            "vaMode": "generic",
+            "slug": "e-ygtjti3dn71iogpd"
+          }
+        ]
+      }
+    }
+  ]
+}

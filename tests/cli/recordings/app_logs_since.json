@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "app",
+    "logs",
+    "cli-echo",
+    "--engine",
+    "e-ygtjti3dn71iogpd",
+    "--container",
+    "app",
+    "--since",
+    "2026-12-21T13:46:34.590358577+00:00",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/applications/cli-echo/containers/app/logs",
+        "query": "since=2026-12-21T13%3A46%3A34.590358577%2B00%3A00"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "observedAt": "2026-12-21T13:46:38.988102911Z",
+          "container": "app",
+          "instance": "containerd://cef5c5b79844df7c165cf5ad08df23db2f673d72eaf6f551f80c03a30a4653dc",
+          "events": []
+        }
+      }
+    }
+  ]
+}

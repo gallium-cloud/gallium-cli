@@ -1,0 +1,113 @@
+{
+  "argv": [
+    "app",
+    "start",
+    "cli-echo",
+    "--engine",
+    "e-ygtjti3dn71iogpd"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/ce/e-ygtjti3dn71iogpd/applications/cli-echo/start"
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtjts3xbfge4zgj"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3xbfge4zgj"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-2f094c8d5cc9",
+            "commandSlug": "c-ygtjts3xbfge4zgj",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:10.986681Z",
+            "status": "PENDING",
+            "cmdType": "startApplication",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-echo",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3xbfbxxgua",
+                "status": "PENDING",
+                "cmdType": "startApplication",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-echo",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3xbfge4zgj"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-2f094c8d5cc9",
+            "commandSlug": "c-ygtjts3xbfge4zgj",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:10.986681Z",
+            "status": "COMPLETE",
+            "cmdType": "startApplication",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-echo",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3xbfbxxgua",
+                "status": "COMPLETE",
+                "cmdType": "startApplication",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-echo",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

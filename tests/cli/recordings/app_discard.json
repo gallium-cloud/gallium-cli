@@ -1,0 +1,202 @@
+{
+  "argv": [
+    "app",
+    "discard",
+    "cli-greeter",
+    "--engine",
+    "e-ygtjti3dn71iogpd",
+    "--yes"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/ce/e-ygtjti3dn71iogpd/applications/cli-greeter/discard"
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtjts3z4yazwqez"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3z4yazwqez"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-37d0317a3917",
+            "commandSlug": "c-ygtjts3z4yazwqez",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:13.233707Z",
+            "status": "PENDING",
+            "cmdType": "discardChanges",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3z4basfzyz",
+                "status": "PENDING",
+                "cmdType": "putApplicationSpec",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              },
+              {
+                "commandSlug": "c-ygtjts3z4ndpycyy",
+                "status": "PENDING",
+                "cmdType": "putInputs",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 1
+              },
+              {
+                "commandSlug": "c-ygtjts3z4by5jd97",
+                "status": "PENDING",
+                "cmdType": "putFiles",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 2
+              },
+              {
+                "commandSlug": "c-ygtjts3z4bmjpckz",
+                "status": "PENDING",
+                "cmdType": "pruneIngressRules",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 3
+              },
+              {
+                "commandSlug": "c-ygtjts3z4d8cbbgn",
+                "status": "PENDING",
+                "cmdType": "pruneIngressClaims",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 4
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtjts3z4yazwqez"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a298-8000-80db-37d0317a3917",
+            "commandSlug": "c-ygtjts3z4yazwqez",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T13:47:13.233707Z",
+            "status": "COMPLETE",
+            "cmdType": "discardChanges",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtjti3dn71iogpd",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "lCfSNNPnTyuKEzl25rqNgwDx",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtjts3z4basfzyz",
+                "status": "COMPLETE",
+                "cmdType": "putApplicationSpec",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              },
+              {
+                "commandSlug": "c-ygtjts3z4ndpycyy",
+                "status": "COMPLETE",
+                "cmdType": "putInputs",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 1
+              },
+              {
+                "commandSlug": "c-ygtjts3z4by5jd97",
+                "status": "COMPLETE",
+                "cmdType": "putFiles",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 2
+              },
+              {
+                "commandSlug": "c-ygtjts3z4bmjpckz",
+                "status": "COMPLETE",
+                "cmdType": "pruneIngressRules",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 3
+              },
+              {
+                "commandSlug": "c-ygtjts3z4d8cbbgn",
+                "status": "COMPLETE",
+                "cmdType": "pruneIngressClaims",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 4
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
