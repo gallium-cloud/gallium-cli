@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "app-spec",
+    "validate",
+    "-f",
+    "invalid.yaml"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/appspec/validate",
+        "text": "version: v1\ninputs:\n  greeting: {type: string}\ncontainers:\n  greeter:\n    imagee: docker.io/rancher/mirrored-library-busybox:1.37.0\n    start_cmd: [\"sh\", \"-c\", \"echo \\\"greeting: $GREETING\\\" && exec sleep 86400\"]\n    env: [\"GREETING=${inputs.greeting}\"]\n"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "valid": false,
+          "issues": [
+            {
+              "severity": "error",
+              "code": "unknown-key",
+              "path": "/containers/greeter/imagee",
+              "line": 6,
+              "message": "Unrecognised key \"imagee\". Did you mean \"image\"?"
+            },
+            {
+              "severity": "error",
+              "code": "missing-key",
+              "path": "/containers/greeter",
+              "line": 6,
+              "message": "Missing required key \"image\"."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
