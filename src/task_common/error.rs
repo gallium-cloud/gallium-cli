@@ -92,6 +92,9 @@ pub enum TaskError {
     #[snafu(display("App {name} not found"))]
     AppNotFound { name: String },
 
+    #[snafu(display("App {name} has no running AppSpec because it has not been deployed"))]
+    AppNotDeployed { name: String },
+
     #[snafu(display("Input {key} is given more than once"))]
     DuplicateInput { key: String },
 
