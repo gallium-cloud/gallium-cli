@@ -7,6 +7,8 @@ use serde::{Deserialize, Serialize};
 pub struct Application {
     #[serde(rename = "metadata")]
     pub metadata: models::ApplicationMetadata,
+    #[serde(rename = "spec", deserialize_with = "Option::deserialize")]
+    pub spec: Option<serde_json::Value>,
     #[serde(rename = "configuration")]
     pub configuration: models::Configuration,
     #[serde(rename = "status")]
@@ -16,11 +18,13 @@ pub struct Application {
 impl Application {
     pub fn new(
         metadata: models::ApplicationMetadata,
+        spec: Option<serde_json::Value>,
         configuration: models::Configuration,
         status: models::ApplicationStatus,
     ) -> Application {
         Application {
             metadata,
+            spec,
             configuration,
             status,
         }

@@ -9,13 +9,20 @@ pub struct Configuration {
     pub inputs: std::collections::HashMap<String, models::ConfiguredInput>,
     #[serde(rename = "files")]
     pub files: std::collections::HashMap<String, models::ConfiguredFile>,
+    #[serde(rename = "ingresses")]
+    pub ingresses: std::collections::HashMap<String, models::ConfiguredIngress>,
 }
 
 impl Configuration {
     pub fn new(
         inputs: std::collections::HashMap<String, models::ConfiguredInput>,
         files: std::collections::HashMap<String, models::ConfiguredFile>,
+        ingresses: std::collections::HashMap<String, models::ConfiguredIngress>,
     ) -> Configuration {
-        Configuration { inputs, files }
+        Configuration {
+            inputs,
+            files,
+            ingresses,
+        }
     }
 }

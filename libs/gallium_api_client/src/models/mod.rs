@@ -46,6 +46,8 @@ pub mod configuration;
 pub use self::configuration::Configuration;
 pub mod configured_file;
 pub use self::configured_file::ConfiguredFile;
+pub mod configured_ingress;
+pub use self::configured_ingress::ConfiguredIngress;
 pub mod configured_input;
 pub use self::configured_input::ConfiguredInput;
 pub mod container_instance;
