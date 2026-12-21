@@ -2,7 +2,7 @@ use crate::harness::{CliInvocation, Outcome};
 use std::path::Path;
 use std::process::Stdio;
 use tempfile::TempDir;
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
+use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 use wiremock::matchers::any;
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -79,6 +79,14 @@ impl CliSandbox {
     pub async fn run_with_env(&self, args: &[&str], env: &[(&str, &str)]) -> Outcome {
         let mut running = self.spawn_with_env(args, env);
         running.close_stdin();
+        running.finish().await
+    }
+
+    pub async fn run_with_stdin(&self, args: &[&str], text: &str) -> Outcome {
+        let mut running = self.spawn(args);
+        let mut stdin = running.stdin.take().unwrap();
+        stdin.write_all(text.as_bytes()).await.unwrap();
+        drop(stdin);
         running.finish().await
     }
 

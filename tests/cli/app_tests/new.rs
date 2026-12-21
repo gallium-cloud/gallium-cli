@@ -18,6 +18,30 @@ async fn file_is_sent_as_the_app_spec() {
 }
 
 #[tokio::test]
+async fn stdin_is_sent_as_the_app_spec() {
+    let recording = Recording::load("app_new_from_file");
+    let sandbox = CliSandbox::start_replaying(&recording).await;
+    let engine = recording.args()[4].to_string();
+
+    let outcome = sandbox
+        .run_with_stdin(
+            &[
+                "app",
+                "new",
+                "cli-greeter",
+                "--engine",
+                &engine,
+                "--from-stdin",
+            ],
+            recording.request_text(0),
+        )
+        .await;
+
+    assert_eq!(outcome.code, Some(0), "{outcome:#?}");
+    assert!(outcome.stdout.contains("cli-greeter"), "{outcome:#?}");
+}
+
+#[tokio::test]
 async fn image_becomes_an_app_spec() {
     let recording = Recording::load("app_new_image");
     let sandbox = CliSandbox::start_replaying(&recording).await;

@@ -30,3 +30,44 @@ async fn invalid_app_spec_rejected_with_each_issue() {
     }
     assert!(outcome.stdout.contains("invalid.yaml:6"), "{outcome:#?}");
 }
+
+#[tokio::test]
+async fn app_spec_read_from_stdin() {
+    let recording = Recording::load("app_spec_valid");
+    let sandbox = CliSandbox::start_replaying(&recording).await;
+
+    let outcome = sandbox
+        .run_with_stdin(
+            &["app-spec", "validate", "--from-stdin"],
+            recording.request_text(0),
+        )
+        .await;
+
+    assert_eq!(outcome.code, Some(0), "{outcome:#?}");
+}
+
+#[tokio::test]
+async fn app_spec_validate_is_an_alias() {
+    let recording = Recording::load("app_spec_valid");
+    let sandbox = CliSandbox::start_replaying(&recording).await;
+
+    let outcome = sandbox
+        .run_with_stdin(
+            &["app", "spec", "validate", "--from-stdin"],
+            recording.request_text(0),
+        )
+        .await;
+
+    assert_eq!(outcome.code, Some(0), "{outcome:#?}");
+}
+
+#[tokio::test]
+async fn file_and_stdin_together_rejected() {
+    let sandbox = CliSandbox::start_logged_in().await;
+
+    let outcome = sandbox
+        .run(&["app-spec", "validate", "-f", "app.yaml", "--from-stdin"])
+        .await;
+
+    assert_eq!(outcome.code, Some(2), "{outcome:#?}");
+}
