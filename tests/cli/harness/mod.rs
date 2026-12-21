@@ -3,6 +3,7 @@ pub mod browser_login;
 mod cli_invocation;
 mod cli_sandbox;
 pub mod replay;
+pub mod text_table;
 mod token;
 
 use std::time::Duration;
