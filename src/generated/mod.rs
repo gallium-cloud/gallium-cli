@@ -76,6 +76,10 @@ pub enum AppSpecCommand {
     ///
     /// Prints the app's working definition, including any staged changes
     Get(crate::tasks::app::app_spec::GetArguments),
+    /// Validate an AppSpec file
+    ///
+    /// Alias of `ga app-spec validate`
+    Validate(crate::tasks::appspec::ValidateArguments),
     /// Update the AppSpec of an app
     ///
     /// Stage an updated version of the app's AppSpec into its working definition
@@ -111,6 +115,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Spec(command) => match command {
                 AppSpecCommand::Get(args) => {
                     crate::tasks::app::app_spec::get(global_args, args).await
+                }
+                AppSpecCommand::Validate(args) => {
+                    crate::tasks::appspec::validate(global_args, args).await
                 }
                 AppSpecCommand::Update(args) => app_spec_update::run(global_args, args).await,
             },

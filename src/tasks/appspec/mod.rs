@@ -35,7 +35,10 @@ pub(crate) async fn app_spec_main(
     }
 }
 
-async fn validate(global_args: &GlobalArguments, args: ValidateArguments) -> Result<(), TaskError> {
+pub(crate) async fn validate(
+    global_args: &GlobalArguments,
+    args: ValidateArguments,
+) -> Result<(), TaskError> {
     let document = read_document(&args.file).await?;
     let api_client = global_args.build_unauthed_api_client().await?;
     let validation = app_spec_api::validate_app_spec(api_client.config(), &document).await?;
