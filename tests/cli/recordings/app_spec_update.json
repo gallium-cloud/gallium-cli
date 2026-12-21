@@ -1,0 +1,117 @@
+{
+  "argv": [
+    "app",
+    "spec",
+    "update",
+    "cli-greeter",
+    "--engine",
+    "e-ygtj1ippbxwyrqry",
+    "-f",
+    "updated.yaml"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/api/ce/e-ygtj1ippbxwyrqry/applications/cli-greeter/spec",
+        "text": "version: v1\ninputs:\n  greeting: {type: string}\ncontainers:\n  greeter:\n    image: docker.io/rancher/mirrored-library-busybox:1.37.0\n    start_cmd: [\"sh\", \"-c\", \"echo \\\"updated 6559f4048e46\\\" && exec sleep 86400\"]\n    env: [\"GREETING=${inputs.greeting}\"]\n"
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "commandId": "c-ygtj1stnj8tah3wr"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtj1stnj8tah3wr"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-805a-2249e38e6684",
+            "commandSlug": "c-ygtj1stnj8tah3wr",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:05:50.794202Z",
+            "status": "PENDING",
+            "cmdType": "putApplicationSpec",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtj1ippbxwyrqry",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "CsJriN0gTViLJanSBqFKxwBE",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtj1stnjgr3gjf7",
+                "status": "PENDING",
+                "cmdType": "putApplicationSpec",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/cmd/c-ygtj1stnj8tah3wr"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "summary": {
+            "commandUuid": "63000001-a299-8000-805a-2249e38e6684",
+            "commandSlug": "c-ygtj1stnj8tah3wr",
+            "issuedAtDisplay": "moments ago",
+            "issuedAt": "2026-12-21T16:05:50.794202Z",
+            "status": "COMPLETE",
+            "cmdType": "putApplicationSpec",
+            "progressMessage": null,
+            "progressPercent": null,
+            "hostSlug": "e-ygtj1ippbxwyrqry",
+            "clusterSlug": null,
+            "vmSlug": null,
+            "entityType": "application",
+            "entityName": "cli-greeter",
+            "newState": null,
+            "requestingUser": {
+              "slug": "CsJriN0gTViLJanSBqFKxwBE",
+              "name": "Dev"
+            },
+            "failureReason": null,
+            "subCommands": [
+              {
+                "commandSlug": "c-ygtj1stnjgr3gjf7",
+                "status": "COMPLETE",
+                "cmdType": "putApplicationSpec",
+                "progressMessage": null,
+                "progressPercent": null,
+                "entityName": "cli-greeter",
+                "entityType": "application",
+                "failureReason": null,
+                "sequenceNumber": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

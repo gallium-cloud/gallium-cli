@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "app",
+    "spec",
+    "update",
+    "cli-greeter",
+    "--engine",
+    "e-ygtj1ippbxwyrqry",
+    "-f",
+    "updated.yaml"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/api/ce/e-ygtj1ippbxwyrqry/applications/cli-greeter/spec",
+        "text": "version: v1\ninputs:\n  greeting: {type: string}\ncontainers:\n  greeter:\n    image: docker.io/rancher/mirrored-library-busybox:1.37.0\n    start_cmd: [\"sh\", \"-c\", \"echo \\\"updated 6559f4048e46\\\" && exec sleep 86400\"]\n    env: [\"GREETING=${inputs.greeting}\"]\n"
+      },
+      "response": {
+        "status": 204
+      }
+    }
+  ]
+}
