@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "engine",
+    "status",
+    "e-ygtjti3dn71iogpd",
+    "-o",
+    "json"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/engines/e-ygtjti3dn71iogpd/status"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "online": true,
+          "status": "connected"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/ce/applications",
+        "query": "engineSlug=e-ygtjti3dn71iogpd"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "engineSlug": "e-ygtjti3dn71iogpd",
+              "engineName": "edge-vm-8aa9c27b402c",
+              "engineOnline": true,
+              "name": "cli-echo",
+              "applicationId": "a-ygtjts1d3cc198gw",
+              "phase": "Running",
+              "observedAt": "2026-12-21T13:46:34.596074Z",
+              "syncedAt": "2026-12-21T13:46:34.596428Z"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
