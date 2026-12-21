@@ -142,6 +142,9 @@ pub enum TaskError {
         source: std::io::Error,
     },
 
+    #[snafu(display("Could not read standard input"))]
+    Stdin { source: std::io::Error },
+
     #[snafu(display("Task '{task}' panicked"))]
     TaskPanicked {
         task: &'static str,
