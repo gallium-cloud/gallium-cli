@@ -104,6 +104,8 @@ pub enum AppIngressCommand {
     ///
     /// Configures how inbound connections should be routed to the app
     Set(crate::tasks::app::app_ingress::SetArguments),
+    /// Remove an ingress configuration
+    Unset(crate::tasks::app::app_ingress::UnsetArguments),
 }
 
 #[derive(clap::Subcommand)]
@@ -162,6 +164,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
                 AppIngressCommand::List(args) => app_ingress_list::run(global_args, args).await,
                 AppIngressCommand::Set(args) => {
                     crate::tasks::app::app_ingress::set(global_args, args).await
+                }
+                AppIngressCommand::Unset(args) => {
+                    crate::tasks::app::app_ingress::unset(global_args, args).await
                 }
             },
             AppCommand::Spec(command) => match command {

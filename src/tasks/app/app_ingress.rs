@@ -43,7 +43,7 @@ struct RuleArguments {
     /// TCP or UDP host port to listen on [default: the container port]
     #[arg(long, value_name = "PORT")]
     listen_port: Option<u16>,
-    /// IPv4 network to accept connections form. Can be repeated.
+    /// IPv4 network to accept connections from. Can be repeated.
     #[arg(long, value_name = "CIDR")]
     ip_allow: Vec<Ipv4Network>,
 }
@@ -56,6 +56,20 @@ enum TlsMode {
     SelfSigned,
     /// Serve plain HTTP
     Disabled,
+}
+
+#[derive(clap::Args)]
+pub(crate) struct UnsetArguments {
+    /// Name of the app
+    #[arg(value_name = "APP_NAME")]
+    name: String,
+    /// Name of the ingress in the AppSpec
+    ingress: String,
+    /// Slug of the container engine
+    #[arg(long, value_name = "SLUG")]
+    engine: Option<String>,
+    #[command(flatten)]
+    output: OutputArgs,
 }
 
 struct Target {
@@ -96,6 +110,46 @@ pub(crate) async fn set(
     render_result(
         &response,
         &format!("{engine}/{name}: ingress '{ingress}' set"),
+        &args.output,
+    )
+}
+
+pub(crate) async fn unset(
+    global_args: &GlobalArguments,
+    args: UnsetArguments,
+) -> Result<(), TaskError> {
+    let api_client = global_args.build_authed_api_client().await?;
+    let engine = app_engine(
+        &api_client,
+        args.engine.as_deref(),
+        &args.name,
+        &args.output,
+    )
+    .await?;
+    let engine_param = crate::api::path_param(&engine)?;
+    let name = crate::api::path_param(&args.name)?;
+    let ingress = crate::api::path_param(&args.ingress)?;
+
+    let app = applications_api::get_application(api_client.config(), engine_param, name).await?;
+    let configured = app
+        .configuration
+        .ingresses
+        .get(ingress)
+        .context(IngressNotDeclaredSnafu { name, ingress })?;
+    if !configured.set {
+        return render_result(
+            &Value::Null,
+            &format!("{engine}/{name}: ingress '{ingress}' has no rule"),
+            &args.output,
+        );
+    }
+
+    let response =
+        engines_api::remove_ingress(api_client.config(), engine_param, name, ingress).await?;
+    wait_for_cmd_completion(&api_client, &response.command_id).await?;
+    render_result(
+        &response,
+        &format!("{engine}/{name}: ingress '{ingress}' unset"),
         &args.output,
     )
 }
