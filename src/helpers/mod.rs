@@ -4,6 +4,7 @@ pub mod cmd;
 pub mod config;
 pub mod confirm;
 pub mod credentials;
+pub mod encrypt;
 pub mod engine;
 pub mod env;
 pub mod file_arg;

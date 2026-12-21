@@ -59,6 +59,12 @@ pub enum AppCommand {
     /// Manage an app's input variables
     #[command(subcommand, visible_alias = "inputs")]
     Input(AppInputCommand),
+    /// Manage an app's secrets
+    #[command(subcommand, visible_alias = "secrets")]
+    Secret(AppSecretCommand),
+    /// Manage an app's files
+    #[command(subcommand, visible_alias = "files")]
+    File(AppFileCommand),
     /// Manage an app's AppSpec
     #[command(subcommand)]
     Spec(AppSpecCommand),
@@ -68,6 +74,20 @@ pub enum AppCommand {
 pub enum AppInputCommand {
     /// Set the values of string inputs
     Set(crate::tasks::app::app_input::SetArguments),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppSecretCommand {
+    /// Set the value of a secret input
+    Set(crate::tasks::app::app_secret::SetArguments),
+}
+
+#[derive(clap::Subcommand)]
+pub enum AppFileCommand {
+    /// Set the contents of a file
+    ///
+    /// Stage new contents for a file declared in the AppSpec
+    Set(crate::tasks::app::app_file::SetArguments),
 }
 
 #[derive(clap::Subcommand)]
@@ -110,6 +130,16 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Input(command) => match command {
                 AppInputCommand::Set(args) => {
                     crate::tasks::app::app_input::set(global_args, args).await
+                }
+            },
+            AppCommand::Secret(command) => match command {
+                AppSecretCommand::Set(args) => {
+                    crate::tasks::app::app_secret::set(global_args, args).await
+                }
+            },
+            AppCommand::File(command) => match command {
+                AppFileCommand::Set(args) => {
+                    crate::tasks::app::app_file::set(global_args, args).await
                 }
             },
             AppCommand::Spec(command) => match command {
