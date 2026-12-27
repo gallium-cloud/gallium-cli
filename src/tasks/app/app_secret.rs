@@ -1,17 +1,14 @@
 use crate::args::GlobalArguments;
-use crate::helpers::async_util::blocking;
 use crate::helpers::cmd::cmd_completion::wait_for_cmd_completion;
 use crate::helpers::encrypt::encrypt_for_engine;
 use crate::helpers::engine::app_engine;
 use crate::helpers::file_arg::FileArg;
 use crate::helpers::output::{OutputArgs, render_result};
-use crate::task_common::error::{
-    SecretNotDeclaredSnafu, SecretValueRequiredSnafu, TaskError, UserInputInvalidSnafu,
-};
+use crate::helpers::secret_input::read_secret;
+use crate::task_common::error::{SecretNotDeclaredSnafu, TaskError};
 use gallium_api_client::apis::{applications_api, configuration_api};
 use gallium_api_client::models::{ConfiguredInput, InputType};
-use snafu::{OptionExt, ResultExt, ensure};
-use std::io::IsTerminal;
+use snafu::OptionExt;
 
 #[derive(clap::Args)]
 #[command(mut_arg(
@@ -65,10 +62,8 @@ pub(crate) async fn set(
             key: secret_key,
         })?;
 
-    let value = match args.source.read_text().await? {
-        Some(text) => trim_final_line_ending(text),
-        None => prompt(secret_key, &args.output).await?,
-    };
+    let question = format!("Value of secret {secret_key}");
+    let value = read_secret(&args.source, question, &args.output).await?;
     let encrypted = encrypt_for_engine(&api_client, &engine, value.as_bytes()).await?;
     let response = configuration_api::set_secret(
         api_client.config(),
@@ -84,29 +79,4 @@ pub(crate) async fn set(
         &format!("{engine}/{app_name}: secret '{secret_key}' set",),
         &args.output,
     )
-}
-
-async fn prompt(key: &str, output: &OutputArgs) -> Result<String, TaskError> {
-    ensure!(
-        !output.is_json() && std::io::stdin().is_terminal(),
-        SecretValueRequiredSnafu
-    );
-    let question = format!("Value of secret {key}");
-    blocking("read secret", move || {
-        dialoguer::Password::new()
-            .with_prompt(question)
-            .interact()
-            .context(UserInputInvalidSnafu { field: "value" })
-    })
-    .await
-}
-
-fn trim_final_line_ending(mut text: String) -> String {
-    if text.ends_with('\n') {
-        text.pop();
-        if text.ends_with('\r') {
-            text.pop();
-        }
-    }
-    text
 }
