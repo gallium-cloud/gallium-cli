@@ -48,6 +48,8 @@ pub enum AppCommand {
     Get(app_get::Args),
     /// Print the logs for an app's container
     Logs(app_logs::Args),
+    /// Run a command in a container
+    Exec(crate::tasks::app::app_exec::ExecArguments),
     /// Create a new container engine app
     #[command(visible_alias = "create")]
     New(app_new::Args),
@@ -141,6 +143,7 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             AppCommand::Discard(args) => app_discard::run(global_args, args).await,
             AppCommand::Get(args) => app_get::run(global_args, args).await,
             AppCommand::Logs(args) => app_logs::run(global_args, args).await,
+            AppCommand::Exec(args) => crate::tasks::app::app_exec::exec(global_args, args).await,
             AppCommand::New(args) => app_new::run(global_args, args).await,
             AppCommand::Stop(args) => app_stop::run(global_args, args).await,
             AppCommand::Start(args) => app_start::run(global_args, args).await,

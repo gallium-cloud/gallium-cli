@@ -171,6 +171,27 @@ pub enum TaskError {
         source: std::io::Error,
     },
 
+    #[snafu(display("Couldn't initialize connection to container"))]
+    ExecConnect {
+        #[snafu(source(from(tokio_tungstenite::tungstenite::Error, Box::new)))]
+        source: Box<tokio_tungstenite::tungstenite::Error>,
+    },
+
+    #[snafu(display("Container session lost"))]
+    ExecSession {
+        #[snafu(source(from(tokio_tungstenite::tungstenite::Error, Box::new)))]
+        source: Box<tokio_tungstenite::tungstenite::Error>,
+    },
+
+    #[snafu(display("{message}"))]
+    ExecFailed { message: String },
+
+    #[snafu(display("IO error writing command output"))]
+    ExecOutput { source: std::io::Error },
+
+    #[snafu(display("Could not change terminal mode"))]
+    Terminal { source: std::io::Error },
+
     #[snafu(display("Could not read standard input"))]
     Stdin { source: std::io::Error },
 
