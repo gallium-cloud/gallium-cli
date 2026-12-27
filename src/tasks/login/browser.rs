@@ -18,24 +18,28 @@ pub async fn browser_login(login_args: &LoginArguments) -> Result<GalliumLoginRe
     let state = CsrfToken::new_random();
     let listener = LoopbackListener::bind().await?;
     let hostname = gethostname::gethostname().to_string_lossy().into_owned();
-    let authorize_url = build_authorize_url(
+    let paste_code_url = build_authorize_url(
         login_args.console_url(),
         challenge.as_str(),
-        &listener.redirect_uri(),
         state.secret(),
         &hostname,
     )?;
+    let mut redirect_url = paste_code_url.clone();
+    redirect_url
+        .query_pairs_mut()
+        .append_pair("redirect_uri", &listener.redirect_uri());
     let done_url = format!("{}/cli/done", login_args.console_url());
 
     if !login_args.no_auto_open {
-        if open::that_detached(authorize_url.as_str()).is_ok() {
+        if open::that_detached(redirect_url.as_str()).is_ok() {
             println!("Browser didn't open? Use the URL below to complete authentication.");
         } else {
             eprintln!("Failed to open browser - use the URL below to complete authentication.");
         }
     }
 
-    println!("URL: {authorize_url}");
+    println!("URL: {paste_code_url}");
+    println!("Paste code and press Enter if prompted.");
 
     let code = tokio::select! {
         code = listener.wait_for_code(state.secret(), &done_url) => code?,
@@ -61,7 +65,6 @@ pub async fn browser_login(login_args: &LoginArguments) -> Result<GalliumLoginRe
 fn build_authorize_url(
     console_url: &str,
     code_challenge: &str,
-    redirect_uri: &str,
     state: &str,
     hostname: &str,
 ) -> Result<Url, TaskError> {
@@ -72,7 +75,6 @@ fn build_authorize_url(
         })?;
     url.query_pairs_mut()
         .append_pair("code_challenge", code_challenge)
-        .append_pair("redirect_uri", redirect_uri)
         .append_pair("state", state)
         .append_pair("hostname", hostname);
     Ok(url)
@@ -108,14 +110,8 @@ mod tests {
 
     #[test]
     fn authorize_url_carries_the_contract_parameters() {
-        let url = build_authorize_url(
-            "https://console.example",
-            "chal",
-            "http://127.0.0.1:4000/callback",
-            "st ate",
-            "dev-laptop",
-        )
-        .unwrap();
+        let url =
+            build_authorize_url("https://console.example", "chal", "st ate", "dev-laptop").unwrap();
         assert_eq!(url.path(), "/cli/authorize");
         let pairs: Vec<(String, String)> = url
             .query_pairs()
@@ -125,10 +121,6 @@ mod tests {
             pairs,
             vec![
                 ("code_challenge".to_string(), "chal".to_string()),
-                (
-                    "redirect_uri".to_string(),
-                    "http://127.0.0.1:4000/callback".to_string()
-                ),
                 ("state".to_string(), "st ate".to_string()),
                 ("hostname".to_string(), "dev-laptop".to_string()),
             ]
