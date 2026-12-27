@@ -109,6 +109,12 @@ pub enum TaskError {
     ))]
     SecretValueRequired,
 
+    #[snafu(display("Username required"))]
+    UsernameRequired,
+
+    #[snafu(display("{registry} is not a valid registry hostname (e.g. docker.io, ghcr.io)"))]
+    RegistryInvalid { registry: String },
+
     #[snafu(display("The engine returned an encryption key that cannot be used: {reason}"))]
     EncryptionKeyInvalid { reason: String },
 

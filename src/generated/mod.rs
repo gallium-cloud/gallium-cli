@@ -135,6 +135,11 @@ pub enum AppSpecCommand {
 pub enum AppRegistryCommand {
     /// List app-level container registry configuration
     List(app_registry_list::Args),
+    /// Store registry credentials
+    ///
+    /// Stores a username and password credential to pull containers from a private registry,
+    /// scoped to a specific app
+    Login(crate::tasks::registry::AppLoginArguments),
 }
 
 #[derive(clap::Subcommand)]
@@ -152,6 +157,11 @@ pub enum EngineCommand {
 pub enum EngineRegistryCommand {
     /// List engine-wide container registry configuration
     List(engine_registry_list::Args),
+    /// Store registry credentials
+    ///
+    /// Stores a username and password credential to pull containers from a private registry,
+    /// usable by all apps on the engine
+    Login(crate::tasks::registry::EngineLoginArguments),
 }
 
 pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Result<(), TaskError> {
@@ -203,6 +213,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             },
             AppCommand::Registry(command) => match command {
                 AppRegistryCommand::List(args) => app_registry_list::run(global_args, args).await,
+                AppRegistryCommand::Login(args) => {
+                    crate::tasks::registry::app_login(global_args, args).await
+                }
             },
         },
         GeneratedAction::Engine(command) => match command {
@@ -211,6 +224,9 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
             EngineCommand::Registry(command) => match command {
                 EngineRegistryCommand::List(args) => {
                     engine_registry_list::run(global_args, args).await
+                }
+                EngineRegistryCommand::Login(args) => {
+                    crate::tasks::registry::engine_login(global_args, args).await
                 }
             },
         },
