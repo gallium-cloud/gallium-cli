@@ -3,7 +3,7 @@ use crate::helpers::output::OutputArgs;
 use crate::task_common::error::{
     AppNameAmbiguousSnafu, AppNotFoundSnafu, MustSpecifyEngineSnafu, TaskError,
 };
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::applications_api;
 use gallium_api_client::models::ApplicationListItem;
 use snafu::ensure;
 
@@ -18,7 +18,8 @@ pub async fn app_engine(
     }
     ensure!(!output.is_json(), MustSpecifyEngineSnafu);
 
-    let apps = engines_api::list_all_applications(api_client.config(), None, None, None).await?;
+    let apps =
+        applications_api::list_all_applications(api_client.config(), None, None, None).await?;
     let app = find_app(&apps.items, app_name)?;
     eprintln!(
         "Using app {app_name} on engine {} ({}).",

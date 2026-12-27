@@ -8,7 +8,7 @@ use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::{
     SecretNotDeclaredSnafu, SecretValueRequiredSnafu, TaskError, UserInputInvalidSnafu,
 };
-use gallium_api_client::apis::{applications_api, engines_api};
+use gallium_api_client::apis::{applications_api, configuration_api};
 use gallium_api_client::models::{ConfiguredInput, InputType};
 use snafu::{OptionExt, ResultExt, ensure};
 use std::io::IsTerminal;
@@ -70,7 +70,7 @@ pub(crate) async fn set(
         None => prompt(secret_key, &args.output).await?,
     };
     let encrypted = encrypt_for_engine(&api_client, &engine, value.as_bytes()).await?;
-    let response = engines_api::set_secret(
+    let response = configuration_api::set_secret(
         api_client.config(),
         engine_param,
         app_name,

@@ -19,6 +19,13 @@ pub struct ContainerStatus {
     pub current: Option<models::ContainerInstance>,
     #[serde(rename = "previous", skip_serializing_if = "Option::is_none")]
     pub previous: Option<models::ContainerInstance>,
+    #[serde(
+        rename = "health",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health: Option<Option<serde_json::Value>>,
 }
 
 impl ContainerStatus {
@@ -31,6 +38,7 @@ impl ContainerStatus {
             restarts,
             current: None,
             previous: None,
+            health: None,
         }
     }
 }

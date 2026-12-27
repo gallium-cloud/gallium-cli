@@ -6,7 +6,7 @@ use crate::helpers::validation::is_hostname;
 use crate::task_common::error::{
     IngressNotDeclaredSnafu, IngressRuleInvalidSnafu, IngressTargetMissingSnafu, TaskError,
 };
-use gallium_api_client::apis::{applications_api, engines_api};
+use gallium_api_client::apis::{applications_api, ingresses_api};
 use ipnetwork::Ipv4Network;
 use serde_json::{Value, json};
 use snafu::OptionExt;
@@ -104,7 +104,7 @@ pub(crate) async fn set(
         .map_err(|reason| IngressRuleInvalidSnafu { reason }.build())?;
 
     let response =
-        engines_api::set_ingress(api_client.config(), engine_param, name, ingress, Some(rule))
+        ingresses_api::set_ingress(api_client.config(), engine_param, name, ingress, Some(rule))
             .await?;
     wait_for_cmd_completion(&api_client, &response.command_id).await?;
     render_result(
@@ -145,7 +145,7 @@ pub(crate) async fn unset(
     }
 
     let response =
-        engines_api::remove_ingress(api_client.config(), engine_param, name, ingress).await?;
+        ingresses_api::remove_ingress(api_client.config(), engine_param, name, ingress).await?;
     wait_for_cmd_completion(&api_client, &response.command_id).await?;
     render_result(
         &response,

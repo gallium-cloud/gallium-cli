@@ -34,6 +34,7 @@ clap_complete = { version = "4.6", features = ["unstable-dynamic"] }
 cliclack = "0.5"
 chrono = "0.4"
 comfy-table = { version = "8", default-features = false }
+crossterm = { version = "0.29", default-features = false, features = ["windows"] }
 derive_more = { version = "2", features = ["constructor"] }
 dialoguer = { version = "0.12" }
 digest-utils = "0.3.0"

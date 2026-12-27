@@ -165,6 +165,11 @@ static INGRESSES: Section = Section {
                 format: Format::Text,
             },
             Column {
+                header: "ALLOWED IPS",
+                pointer: "/rule/access/ipAllowList",
+                format: Format::List,
+            },
+            Column {
                 header: "SET",
                 pointer: "/set",
                 format: Format::Boolean,

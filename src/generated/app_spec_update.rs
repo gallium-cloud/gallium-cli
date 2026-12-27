@@ -6,7 +6,7 @@ use crate::helpers::engine::app_engine;
 use crate::helpers::file_arg::FileArg;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::TaskError;
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::applications_api;
 
 #[derive(clap::Args)]
 #[command(group(FileArg::required_with([])))]
@@ -42,7 +42,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
             reason: "--from-file or --from-stdin",
         });
     };
-    let response = engines_api::put_application_spec(
+    let response = applications_api::put_application_spec(
         api_client.config(),
         crate::api::path_param(&engine)?,
         crate::api::path_param(&args.name)?,

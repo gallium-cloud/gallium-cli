@@ -6,7 +6,7 @@ use crate::helpers::file_arg::FileArg;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::helpers::yaml;
 use crate::task_common::error::TaskError;
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::applications_api;
 
 #[derive(clap::Args)]
 #[command(group(FileArg::required_with(["image"])))]
@@ -51,7 +51,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
             reason: "--image, --from-file or --from-stdin",
         });
     };
-    let response = engines_api::create_application(
+    let response = applications_api::create_application(
         api_client.config(),
         crate::api::path_param(&args.engine)?,
         crate::api::path_param(&args.name)?,

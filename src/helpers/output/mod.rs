@@ -41,6 +41,7 @@ pub enum Format {
     Text,
     Age,
     Boolean,
+    List,
 }
 
 pub struct Column {
@@ -310,6 +311,12 @@ fn cell(value: Option<&Value>, format: Format, now: DateTime<Utc>) -> String {
         (Some(Value::String(text)), _) => text.clone(),
         (Some(Value::Bool(true)), Format::Boolean) => "yes".to_string(),
         (Some(Value::Bool(false)), Format::Boolean) => "no".to_string(),
+        (Some(Value::Array(items)), Format::List) if items.is_empty() => MISSING.to_string(),
+        (Some(Value::Array(items)), Format::List) => items
+            .iter()
+            .map(|item| cell(Some(item), Format::Text, now))
+            .collect::<Vec<_>>()
+            .join(", "),
         (Some(other), _) => other.to_string(),
     }
 }

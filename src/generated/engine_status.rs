@@ -3,6 +3,7 @@
 use crate::args::GlobalArguments;
 use crate::helpers::output::{Column, Field, Format, OutputArgs, Report, Section, View};
 use crate::task_common::error::TaskError;
+use gallium_api_client::apis::applications_api;
 use gallium_api_client::apis::engines_api;
 
 #[derive(clap::Args)]
@@ -64,7 +65,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
         engines_api::get_engine_status(api_client.config(), crate::api::path_param(&args.slug)?)
             .await?;
     report.add(&STATUS, &response)?;
-    let response = engines_api::list_all_applications(
+    let response = applications_api::list_all_applications(
         api_client.config(),
         Some(args.slug.as_str()),
         None,

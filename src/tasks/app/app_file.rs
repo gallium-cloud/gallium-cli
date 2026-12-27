@@ -8,7 +8,7 @@ use crate::task_common::error::{
     FileNotDeclaredSnafu, FileTooLargeSnafu, RequiredParameterMissingSnafu, TaskError,
 };
 use digest_utils::sha256;
-use gallium_api_client::apis::{applications_api, engines_api};
+use gallium_api_client::apis::{applications_api, configuration_api};
 use gallium_api_client::models::PutFileRequest;
 use snafu::{OptionExt, ensure};
 
@@ -84,7 +84,8 @@ pub(crate) async fn set(
         sha256: Some(sha256),
     };
     let response =
-        engines_api::put_file(api_client.config(), engine_param, app_name, key, request).await?;
+        configuration_api::put_file(api_client.config(), engine_param, app_name, key, request)
+            .await?;
     let Some(response) = response else {
         return render_result(&serde_json::Value::Null, &unchanged, &args.output);
     };

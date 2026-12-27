@@ -17,6 +17,8 @@ pub struct HostSummary {
     pub status_text: Option<String>,
     #[serde(rename = "hasContainerEngine")]
     pub has_container_engine: bool,
+    #[serde(rename = "vaMode", skip_serializing_if = "Option::is_none")]
+    pub va_mode: Option<String>,
 }
 
 impl HostSummary {
@@ -28,6 +30,7 @@ impl HostSummary {
             online,
             status_text: None,
             has_container_engine,
+            va_mode: None,
         }
     }
 }

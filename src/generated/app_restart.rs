@@ -5,7 +5,7 @@ use crate::helpers::cmd::cmd_completion::wait_for_cmd_completion;
 use crate::helpers::engine::app_engine;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::TaskError;
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::applications_api;
 
 #[derive(clap::Args)]
 pub struct Args {
@@ -31,7 +31,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
         &args.output,
     )
     .await?;
-    let response = engines_api::restart_container(
+    let response = applications_api::restart_container(
         api_client.config(),
         crate::api::path_param(&engine)?,
         crate::api::path_param(&args.name)?,
