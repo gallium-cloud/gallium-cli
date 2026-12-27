@@ -6,7 +6,7 @@ use crate::helpers::confirm::confirm;
 use crate::helpers::engine::app_engine;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::TaskError;
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::applications_api;
 
 #[derive(clap::Args)]
 pub struct Args {
@@ -38,7 +38,7 @@ pub async fn run(global_args: &GlobalArguments, args: Args) -> Result<(), TaskEr
         &args.output,
     )
     .await?;
-    let response = engines_api::delete_application(
+    let response = applications_api::delete_application(
         api_client.config(),
         crate::api::path_param(&engine)?,
         crate::api::path_param(&args.name)?,

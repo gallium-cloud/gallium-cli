@@ -23,6 +23,13 @@ pub struct ApplicationListItem {
     pub observed_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "syncedAt")]
     pub synced_at: chrono::DateTime<chrono::FixedOffset>,
+    #[serde(rename = "deployKeyCreatedAt", skip_serializing_if = "Option::is_none")]
+    pub deploy_key_created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(
+        rename = "deployKeyLastUsedAt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deploy_key_last_used_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl ApplicationListItem {
@@ -43,6 +50,8 @@ impl ApplicationListItem {
             phase: None,
             observed_at: None,
             synced_at,
+            deploy_key_created_at: None,
+            deploy_key_last_used_at: None,
         }
     }
 }

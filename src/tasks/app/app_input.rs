@@ -3,7 +3,7 @@ use crate::helpers::cmd::cmd_completion::wait_for_cmd_completion;
 use crate::helpers::engine::app_engine;
 use crate::helpers::output::{OutputArgs, render_result};
 use crate::task_common::error::{DuplicateInputSnafu, TaskError};
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::configuration_api;
 use snafu::ensure;
 use std::collections::HashMap;
 
@@ -40,7 +40,7 @@ pub(crate) async fn set(
         &args.output,
     )
     .await?;
-    let response = engines_api::set_inputs(
+    let response = configuration_api::set_inputs(
         api_client.config(),
         crate::api::path_param(&engine)?,
         crate::api::path_param(&args.name)?,

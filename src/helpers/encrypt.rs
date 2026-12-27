@@ -1,7 +1,7 @@
 use crate::api::{ApiClient, path_param};
 use crate::task_common::error::{EncryptionKeyInvalidSnafu, EncryptionSnafu, TaskError};
 use base64::Engine;
-use gallium_api_client::apis::engines_api;
+use gallium_api_client::apis::configuration_api;
 use gallium_api_client::models::{EncryptedValue, EncryptionKeyRequest};
 use snafu::ResultExt;
 
@@ -15,7 +15,7 @@ pub async fn encrypt_for_engine(
     let request = EncryptionKeyRequest {
         expiration: Some((chrono::Utc::now() + KEY_LIFETIME).fixed_offset()),
     };
-    let key = engines_api::create_engine_encryption_key(
+    let key = configuration_api::create_engine_encryption_key(
         api_client.config(),
         path_param(engine)?,
         request,
