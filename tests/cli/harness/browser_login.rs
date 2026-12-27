@@ -12,11 +12,12 @@ use wiremock::ResponseTemplate;
 const TOKEN_ROUTE: &str = "/api/cli/token";
 const FAKE_BROWSER_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/cli/fake_browser");
 const BROWSER_OPENED: &str = "Browser didn't open? Use the URL below to complete authentication.";
+const PASTE_CODE: &str = "Paste code and press Enter if prompted.";
 
 pub struct AuthorizeUrl {
     pub text: String,
     pub code_challenge: String,
-    pub redirect_uri: String,
+    pub redirect_uri: Option<String>,
     pub state: String,
 }
 
@@ -103,6 +104,7 @@ impl AuthorizeUrl {
             format!("{CONSOLE_URL}/cli/authorize")
         );
         let mut query: HashMap<String, String> = url.query_pairs().into_owned().collect();
+        let redirect_uri = query.remove("redirect_uri");
         let mut take = |name: &str| {
             query
                 .remove(name)
@@ -112,14 +114,14 @@ impl AuthorizeUrl {
         take("hostname");
         Self {
             code_challenge: take("code_challenge"),
-            redirect_uri: take("redirect_uri"),
+            redirect_uri,
             state: take("state"),
             text: text.to_string(),
         }
     }
 
     pub async fn open_callback(&self, code: &str, state: &str) -> String {
-        let mut callback = Url::parse(&self.redirect_uri).unwrap();
+        let mut callback = Url::parse(self.redirect_uri.as_deref().unwrap()).unwrap();
         assert_eq!(callback.host_str(), Some("127.0.0.1"));
         assert_eq!(callback.path(), "/callback");
         callback
@@ -156,7 +158,7 @@ impl AuthorizeUrl {
     pub fn logged_in_outcome(&self, message: &str) -> Outcome {
         Outcome {
             code: Some(0),
-            stdout: format!("URL: {}\n{message}\n", self.text),
+            stdout: format!("URL: {}\n{PASTE_CODE}\n{message}\n", self.text),
             stderr: String::new(),
         }
     }
