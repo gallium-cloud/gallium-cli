@@ -9,17 +9,15 @@ async fn browser_callback_login_success() {
         .mock_cli_token(ResponseTemplate::new(200).set_body_json(login_response(gallium_org())))
         .await;
 
-    let (login, authorize_url) = sandbox.start_browser_login().await;
-    let location = authorize_url
-        .open_callback("callback-code", &authorize_url.state)
-        .await;
+    let (login, printed, opened) = sandbox.start_auto_open_login().await;
+    let location = opened.open_callback("callback-code", &opened.state).await;
 
     assert_eq!(location, format!("{CONSOLE_URL}/cli/done"));
     assert_eq!(
         login.finish().await,
-        authorize_url.logged_in_outcome("Logged in to Gallium org: Gallium Cloud Inc")
+        printed.auto_open_logged_in_outcome("Logged in to Gallium org: Gallium Cloud Inc")
     );
-    authorize_url
+    opened
         .assert_code_exchanged(&sandbox, "callback-code")
         .await;
 }
@@ -31,27 +29,23 @@ async fn invalid_state_refused() {
         .mock_cli_token(ResponseTemplate::new(200).set_body_json(login_response(gallium_org())))
         .await;
 
-    let (login, authorize_url) = sandbox.start_browser_login().await;
+    let (login, printed, opened) = sandbox.start_auto_open_login().await;
 
     // send a forged code to the callback URL and assert that it's rejected
-    let refused = authorize_url
-        .open_callback("forged-code", "another-state")
-        .await;
+    let refused = opened.open_callback("forged-code", "another-state").await;
     assert_eq!(
         refused,
         format!("{CONSOLE_URL}/cli/done?error=state_mismatch")
     );
 
     // to be certain the above was valid, we also need o assert that the correct code is accepted
-    let accepted = authorize_url
-        .open_callback("callback-code", &authorize_url.state)
-        .await;
+    let accepted = opened.open_callback("callback-code", &opened.state).await;
     assert_eq!(accepted, format!("{CONSOLE_URL}/cli/done"));
     assert_eq!(
         login.finish().await,
-        authorize_url.logged_in_outcome("Logged in to Gallium org: Gallium Cloud Inc")
+        printed.auto_open_logged_in_outcome("Logged in to Gallium org: Gallium Cloud Inc")
     );
-    authorize_url
+    opened
         .assert_code_exchanged(&sandbox, "callback-code")
         .await;
 }
