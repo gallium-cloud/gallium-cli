@@ -11,11 +11,13 @@ pub mod app_ingress_list;
 pub mod app_list;
 pub mod app_logs;
 pub mod app_new;
+pub mod app_registry_list;
 pub mod app_restart;
 pub mod app_spec_update;
 pub mod app_start;
 pub mod app_stop;
 pub mod engine_list;
+pub mod engine_registry_list;
 pub mod engine_status;
 
 #[derive(clap::Subcommand)]
@@ -74,6 +76,9 @@ pub enum AppCommand {
     /// Manage an app's AppSpec
     #[command(subcommand)]
     Spec(AppSpecCommand),
+    /// Container registry credentials for an app
+    #[command(subcommand, visible_aliases = ["registries", "cr"])]
+    Registry(AppRegistryCommand),
 }
 
 #[derive(clap::Subcommand)]
@@ -127,11 +132,26 @@ pub enum AppSpecCommand {
 }
 
 #[derive(clap::Subcommand)]
+pub enum AppRegistryCommand {
+    /// List app-level container registry configuration
+    List(app_registry_list::Args),
+}
+
+#[derive(clap::Subcommand)]
 pub enum EngineCommand {
     /// List the container engines in your Gallium org
     List(engine_list::Args),
     /// Show the status of a container engine
     Status(engine_status::Args),
+    /// Engine-wide container registry credentials
+    #[command(subcommand, visible_aliases = ["registries", "cr"])]
+    Registry(EngineRegistryCommand),
+}
+
+#[derive(clap::Subcommand)]
+pub enum EngineRegistryCommand {
+    /// List engine-wide container registry configuration
+    List(engine_registry_list::Args),
 }
 
 pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Result<(), TaskError> {
@@ -181,10 +201,18 @@ pub async fn run(global_args: &GlobalArguments, action: GeneratedAction) -> Resu
                 }
                 AppSpecCommand::Update(args) => app_spec_update::run(global_args, args).await,
             },
+            AppCommand::Registry(command) => match command {
+                AppRegistryCommand::List(args) => app_registry_list::run(global_args, args).await,
+            },
         },
         GeneratedAction::Engine(command) => match command {
             EngineCommand::List(args) => engine_list::run(global_args, args).await,
             EngineCommand::Status(args) => engine_status::run(global_args, args).await,
+            EngineCommand::Registry(command) => match command {
+                EngineRegistryCommand::List(args) => {
+                    engine_registry_list::run(global_args, args).await
+                }
+            },
         },
     }
 }
