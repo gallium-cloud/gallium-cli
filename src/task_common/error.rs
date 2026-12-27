@@ -198,7 +198,7 @@ pub enum TaskError {
     #[snafu(display("Could not change terminal mode"))]
     Terminal { source: std::io::Error },
 
-    #[snafu(display("Could not read standard input"))]
+    #[snafu(display("Could not read stdin"))]
     Stdin { source: std::io::Error },
 
     #[snafu(display("Task '{task}' panicked"))]

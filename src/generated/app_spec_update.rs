@@ -13,7 +13,7 @@ use gallium_api_client::apis::applications_api;
 #[command(mut_arg(FileArg::FROM_FILE, FileArg::help("Updated AppSpec to apply")))]
 #[command(mut_arg(
     FileArg::FROM_STDIN,
-    FileArg::help("Read the updated AppSpec to apply from standard input")
+    FileArg::help("Read updated AppSpec to apply from stdin")
 ))]
 pub struct Args {
     /// Name of the app

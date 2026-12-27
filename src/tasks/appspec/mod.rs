@@ -24,7 +24,7 @@ pub(crate) enum AppSpecCommand {
 ))]
 #[command(mut_arg(
     FileArg::FROM_STDIN,
-    FileArg::help("Read the AppSpec to validate from standard input")
+    FileArg::help("Read the AppSpec to validate from stdin")
 ))]
 pub(crate) struct ValidateArguments {
     #[command(flatten)]

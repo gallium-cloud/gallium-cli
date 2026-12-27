@@ -6,10 +6,10 @@ use tokio::io::AsyncReadExt;
 #[derive(clap::Args)]
 #[group(id = "source", multiple = false)]
 pub struct FileArg {
-    /// Read from a file
+    /// Read from a file on disk
     #[arg(long, short = 'f', value_name = "PATH", alias = "file")]
     from_file: Option<PathBuf>,
-    /// Read from standard input
+    /// Read file content from stdin
     #[arg(long)]
     from_stdin: bool,
 }

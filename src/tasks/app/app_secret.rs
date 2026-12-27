@@ -13,12 +13,9 @@ use snafu::OptionExt;
 #[derive(clap::Args)]
 #[command(mut_arg(
     FileArg::FROM_FILE,
-    FileArg::help("File that holds the value of the secret")
+    FileArg::help("File on disk to read secret value from")
 ))]
-#[command(mut_arg(
-    FileArg::FROM_STDIN,
-    FileArg::help("Read the value of the secret from standard input")
-))]
+#[command(mut_arg(FileArg::FROM_STDIN, FileArg::help("Read secret value from stdin")))]
 pub(crate) struct SetArguments {
     /// Name of the app
     #[arg(value_name = "APP_NAME")]

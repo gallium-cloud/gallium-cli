@@ -16,10 +16,13 @@ const MAX_FILE_BYTES: usize = 1024 * 1024;
 
 #[derive(clap::Args)]
 #[command(group(FileArg::required()))]
-#[command(mut_arg(FileArg::FROM_FILE, FileArg::help("File that holds the new contents")))]
+#[command(mut_arg(
+    FileArg::FROM_FILE,
+    FileArg::help("File on disk containing new file content")
+))]
 #[command(mut_arg(
     FileArg::FROM_STDIN,
-    FileArg::help("Read the new contents from standard input")
+    FileArg::help("Read new file contents from stdin")
 ))]
 pub(crate) struct SetArguments {
     /// Name of the app
