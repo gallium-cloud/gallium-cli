@@ -14,6 +14,7 @@ pub mod mtls;
 pub mod nbd;
 pub mod output;
 pub mod qemu;
+pub mod secret_input;
 pub mod ui;
 pub mod validation;
 pub mod yaml;

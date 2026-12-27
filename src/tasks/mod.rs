@@ -5,6 +5,7 @@ pub mod import;
 pub mod login;
 pub mod logout;
 pub mod org;
+pub mod registry;
 pub mod ssh;
 pub mod status;
 pub mod version;

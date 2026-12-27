@@ -16,7 +16,7 @@ use gallium_api_client::apis::applications_api;
 ))]
 #[command(mut_arg(
     FileArg::FROM_STDIN,
-    FileArg::help("Read the AppSpec that describes the new app from standard input")
+    FileArg::help("Read the AppSpec that describes the new app from stdin")
 ))]
 pub struct Args {
     /// Name of the new app
