@@ -143,6 +143,7 @@ pub mod disk_pool_api;
 pub mod engines_api;
 pub mod host_api;
 pub mod ingresses_api;
+pub mod registry_credentials_api;
 pub mod user_api;
 pub mod virtual_machine_api;
 
